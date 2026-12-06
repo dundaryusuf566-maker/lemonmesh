@@ -83,7 +83,7 @@ footer { padding-top: 26px; border-top: 1px solid var(--rule); color: var(--quie
   <img src="icon.svg" alt="">
   <strong>LemonMesh</strong>
   <span class="spacer"></span>
-  <a class="repo-link" href="#">Source on GitHub</a>
+  <a href="https://github.com/dundaryusuf566-maker/lemonmesh">Source on GitHub</a>
 </header>
 
 <main>
@@ -94,8 +94,8 @@ footer { padding-top: 26px; border-top: 1px solid var(--rule); color: var(--quie
         context window fits. It keeps serving when a GPU disappears, and tells your client exactly why when it
         cannot. OpenAI-compatible, pure Python, no dependencies.</p>
       <div class="actions">
-        <a class="button primary repo-link" href="#">Get the code</a>
-        <a class="button doc-link" data-path="docs/mesh-validation.md" href="#">Read the nine measured runs</a>
+        <a class="button primary" href="https://github.com/dundaryusuf566-maker/lemonmesh">Get the code</a>
+        <a class="button" href="https://github.com/dundaryusuf566-maker/lemonmesh/blob/main/docs/mesh-validation.md">Read the nine measured runs</a>
       </div>
     </div>
     <div class="slots-demo" role="img" aria-label="Illustration: the RTX node has both slots busy, two requests wait in the queue, the integrated Radeon stands by.">
@@ -151,7 +151,7 @@ footer { padding-top: 26px; border-top: 1px solid var(--rule); color: var(--quie
 
   <section>
     <h2>Try it without a model</h2>
-    <pre><code>git clone <span class="repo-url">https://github.com/&lt;you&gt;/lemonmesh</span>
+    <pre><code>git clone https://github.com/dundaryusuf566-maker/lemonmesh
 cd lemonmesh
 python -m lemonmesh demo        # open http://127.0.0.1:8080/mesh</code></pre>
     <p class="lead">With Lemonade running: <code>python -m lemonmesh init</code>, then <code>python -m lemonmesh serve --port 8081</code>.</p>
@@ -169,18 +169,7 @@ python -m lemonmesh demo        # open http://127.0.0.1:8080/mesh</code></pre>
   </section>
 </main>
 
-<footer>Built for the AMD Lemonade Developer Challenge. MIT licensed. Raw reports for every number on this page are in the repository's <code>artifacts/</code> folder.</footer>
+<footer>Built for the AMD Lemonade Developer Challenge. MIT licensed. Raw reports for every number on this page are in the repository's <a href="https://github.com/dundaryusuf566-maker/lemonmesh/tree/main/artifacts"><code>artifacts/</code></a> folder.</footer>
 
-<script>
-// On GitHub Pages the address is <owner>.github.io/<repo>/ : derive repository links from it.
-(function () {
-  var host = location.hostname, parts = location.pathname.split("/").filter(Boolean);
-  if (!/\.github\.io$/.test(host)) return;
-  var repo = "https://github.com/" + host.split(".")[0] + "/" + (parts[0] || "lemonmesh");
-  document.querySelectorAll(".repo-link").forEach(function (a) { a.href = repo; });
-  document.querySelectorAll(".doc-link").forEach(function (a) { a.href = repo + "/blob/main/" + a.dataset.path; });
-  document.querySelectorAll(".repo-url").forEach(function (s) { s.textContent = repo; });
-})();
-</script>
 </body>
 </html>
