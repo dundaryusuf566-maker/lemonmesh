@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LemonMesh: one endpoint for every Lemonade server you run</title>
+<meta name="description" content="A capacity-, speed- and context-aware gateway for Lemonade local AI servers. Measured on an AMD Ryzen 7 6800H with its integrated Radeon 680M.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root {
+  --paper: #eef2f4; --ink: #17212b; --quiet: #5e6e7c; --rule: #c9d3da; --lemon: #f5d90a; --ok: #1f7a5a;
+  --display: "Bahnschrift", "DIN Alternate", "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #12181e; --ink: #e4eaef; --quiet: #8a9aa8; --rule: #2a3640; --ok: #4cc38a; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+body { margin: 0 auto; max-width: 1080px; padding: 0 28px 48px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+header.bar { display: flex; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+header.bar img { width: 26px; height: 26px; }
+header.bar strong { font: 600 1.2rem var(--display); }
+header.bar .spacer { flex: 1; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; }
+.hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-stretch: 87.5%; letter-spacing: -0.01em; }
+.hero p { color: var(--quiet); max-width: 52ch; margin: 18px 0 26px; font-size: 1.08rem; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.button { display: inline-block; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 6px; text-decoration: none; font-weight: 600; }
+.button.primary { background: var(--lemon); color: #17212b; border-color: #17212b; }
+/* The signature: capacity slots, as in the status page. One orchestrated moment on load. */
+.slots-demo { display: grid; gap: 18px; }
+.lane { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 14px; }
+.lane span { font: 600 1rem var(--display); }
+.lane small { display: block; font: 400 .85rem var(--text); color: var(--quiet); }
+.cells { display: flex; gap: 8px; }
+.cell { width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 5px; }
+.cell.on { background: var(--lemon); }
+.cell.wait { background: repeating-linear-gradient(135deg, var(--lemon) 0 6px, transparent 6px 12px); }
+.cell.standby { border-style: dashed; border-color: var(--quiet); }
+@media (prefers-reduced-motion: no-preference) {
+  .cell.on, .cell.wait { animation: fill .5s ease-out both; }
+  .cell:nth-child(2) { animation-delay: .15s; } .cell:nth-child(3) { animation-delay: .3s; }
+  .cell:nth-child(4) { animation-delay: .45s; }
+  @keyframes fill { from { background: transparent; } }
+}
+section { padding: 44px 0; border-top: 1px solid var(--rule); }
+section > h2 { font-size: 1.7rem; margin-bottom: 18px; }
+.lead { color: var(--quiet); max-width: 68ch; margin: 0 0 22px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; display: block; }
+figcaption { color: var(--quiet); font-size: .9rem; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); }
+th { color: var(--quiet); font-weight: 600; }
+td.n, th.n { text-align: right; }
+tr.best td { font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
+.fact b { display: block; font: 600 2.2rem var(--display); font-stretch: 87.5%; color: var(--ink); }
+.fact { color: var(--quiet); }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 44px; }
+.features h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.features p { margin: 0; color: var(--quiet); }
+pre { background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--rule); border-radius: 8px;
+      padding: 16px 18px; overflow-x: auto; font: .9rem/1.55 var(--mono); }
+ul.lessons { padding-left: 1.1rem; max-width: 76ch; }
+ul.lessons li { margin-bottom: 10px; }
+footer { padding-top: 26px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: .92rem; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 40px; }
+  .features, .facts { grid-template-columns: 1fr; }
+  .lane { grid-template-columns: 7.5rem 1fr; } .cell { width: 36px; height: 36px; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="icon.svg" alt="">
+  <strong>LemonMesh</strong>
+  <span class="spacer"></span>
+  <a class="repo-link" href="#">Source on GitHub</a>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>One endpoint for every Lemonade server you run.</h1>
+      <p>LemonMesh sends each request to the node that will finish it first and long prompts to a node whose
+        context window fits. It keeps serving when a GPU disappears, and tells your client exactly why when it
+        cannot. OpenAI-compatible, pure Python, no dependencies.</p>
+      <div class="actions">
+        <a class="button primary repo-link" href="#">Get the code</a>
+        <a class="button doc-link" data-path="docs/mesh-validation.md" href="#">Read the nine measured runs</a>
+      </div>
+    </div>
+    <div class="slots-demo" role="img" aria-label="Illustration: the RTX node has both slots busy, two requests wait in the queue, the integrated Radeon stands by.">
+      <div class="lane"><span>Waiting<small>FIFO queue</small></span>
+        <div class="cells"><i class="cell wait"></i><i class="cell wait"></i><i class="cell"></i><i class="cell"></i></div></div>
+      <div class="lane"><span>RTX 3070 Ti<small>2 slots, 2048 tokens</small></span>
+        <div class="cells"><i class="cell on"></i><i class="cell on"></i></div></div>
+      <div class="lane"><span>Radeon 680M<small>integrated, standby</small></span>
+        <div class="cells"><i class="cell standby"></i></div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Measured on one AMD laptop</h2>
+    <p class="lead">Ryzen 7 6800H with its integrated Radeon 680M and an RTX 3070 Ti. Each GPU ran its own
+      Lemonade 2026.50.5 node serving Qwen3-0.6B. Bursts of 12 concurrent streaming requests, mirrored order,
+      96 of 96 succeeded.</p>
+    <table>
+      <thead><tr><th>Median per burst</th><th class="n">Wall time</th><th class="n">Tokens/s</th><th class="n">First text</th></tr></thead>
+      <tbody>
+        <tr><td>Integrated Radeon 680M only</td><td class="n">12.60 s</td><td class="n">63.9</td><td class="n">5.87 s</td></tr>
+        <tr><td>RTX 3070 Ti only</td><td class="n">2.28 s</td><td class="n">339.7</td><td class="n">1.06 s</td></tr>
+        <tr><td>Mesh, both active, speed-aware</td><td class="n">2.55 s</td><td class="n">302.1</td><td class="n">0.90 s</td></tr>
+        <tr class="best"><td>Mesh, Radeon as standby</td><td class="n">2.18 s</td><td class="n">360.7</td><td class="n">0.89 s</td></tr>
+      </tbody>
+    </table>
+    <div class="facts">
+      <div class="fact"><b>0.84 s</b>for the Radeon to take over when the RTX model was unloaded</div>
+      <div class="fact"><b>10 / 10</b>real-model checks: routing, context fit, failover, recovery, no leaks</div>
+      <div class="fact"><b>144</b>tests over real HTTP, on Windows and Linux in CI</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>See what it is doing</h2>
+    <figure>
+      <img src="mesh-status.png" alt="The LemonMesh status page: four requests waiting, two nodes with their slots, measured speed and context windows, and counters for routing decisions and refusals." width="2560" height="2296" loading="lazy">
+      <figcaption>The built-in <code>/mesh</code> page during a synthetic demo with a small-window and a large-window node.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      <div><h3>Finish-first routing</h3><p>Measures each node's speed from its own traffic. A slower node takes work only when it would finish before the fast one drains the queue.</p></div>
+      <div><h3>Context-aware routing</h3><p>Reads every node's window from Lemonade and counts long prompts with Lemonade's tokenizer. Each prompt goes where it fits. A prompt that fits nowhere is refused before it reaches a model.</p></div>
+      <div><h3>Standby failover</h3><p>A spare node, such as an integrated GPU, steps in only when the main node is down, unloaded or too small.</p></div>
+      <div><h3>Errors you can handle</h3><p>OpenAI-shaped <code>context_length_exceeded</code> with window, prompt size and overflow. Queue and capacity limits return explicit <code>429</code> and <code>504</code>.</p></div>
+      <div><h3>Safe on your desk</h3><p>Loopback by default, and an API key is required anywhere else. Foreign Host and Origin headers are refused, and prompts are never logged.</p></div>
+      <div><h3>Set up in one command</h3><p><code>lemonmesh init</code> asks your running Lemonade servers what is loaded and writes the config.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Try it without a model</h2>
+    <pre><code>git clone <span class="repo-url">https://github.com/&lt;you&gt;/lemonmesh</span>
+cd lemonmesh
+python -m lemonmesh demo        # open http://127.0.0.1:8080/mesh</code></pre>
+    <p class="lead">With Lemonade running: <code>python -m lemonmesh init</code>, then <code>python -m lemonmesh serve --port 8081</code>.</p>
+  </section>
+
+  <section>
+    <h2>What the measurements taught</h2>
+    <ul class="lessons">
+      <li>Lemonade reports <code>backend_health: "busy"</code> while generating. Treating that as "not ready" made every queued request fail.</li>
+      <li>llama.cpp divides <code>ctx_size</code> across <code>--parallel</code> slots: "4096" with two slots means 2048-token prompts.</li>
+      <li>A fast GPU packs several tokens into one SSE event. Speed has to be counted in tokens, not events.</li>
+      <li>On one PC, running a CPU node next to a GPU node slows the GPU more than the CPU adds. Keep the CPU as standby.</li>
+      <li>Lemonade reserves <code>--device</code>. Pin a GPU with <code>GGML_VK_VISIBLE_DEVICES</code> instead.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Built for the AMD Lemonade Developer Challenge. MIT licensed. Raw reports for every number on this page are in the repository's <code>artifacts/</code> folder.</footer>
+
+<script>
+// On GitHub Pages the address is <owner>.github.io/<repo>/ : derive repository links from it.
+(function () {
+  var host = location.hostname, parts = location.pathname.split("/").filter(Boolean);
+  if (!/\.github\.io$/.test(host)) return;
+  var repo = "https://github.com/" + host.split(".")[0] + "/" + (parts[0] || "lemonmesh");
+  document.querySelectorAll(".repo-link").forEach(function (a) { a.href = repo; });
+  document.querySelectorAll(".doc-link").forEach(function (a) { a.href = repo + "/blob/main/" + a.dataset.path; });
+  document.querySelectorAll(".repo-url").forEach(function (s) { s.textContent = repo; });
+})();
+</script>
+</body>
+</html>
