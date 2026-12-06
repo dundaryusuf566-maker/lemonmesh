@@ -32,10 +32,20 @@ Pure Python standard library: no dependencies, and no model download to try it.
 | Streams cut mid-answer, stuck backends, slow clients | `[DONE]` required, error events forwarded, phase deadlines, upload deadlines, connection cap |
 | What is it doing right now? | **`/mesh` status page**: slots, queue, speed per node, routing decisions, refusals |
 
+## Install
+
+```powershell
+pip install git+https://github.com/dundaryusuf566-maker/lemonmesh
+```
+
+Python 3.11+ and nothing else: the package has no dependencies and includes the status page. Afterwards
+`lemonmesh ...` and `python -m lemonmesh ...` are the same command. You can also clone the repository and
+run `python -m lemonmesh` from it without installing.
+
 ## Try it in 30 seconds (no model needed)
 
 ```powershell
-python -m lemonmesh demo     # two synthetic nodes (1024- and 4096-token windows) + gateway on :8080
+lemonmesh demo     # two synthetic nodes (1024- and 4096-token windows) + gateway on :8080
 ```
 
 Open **http://127.0.0.1:8080/mesh**, then in another terminal:

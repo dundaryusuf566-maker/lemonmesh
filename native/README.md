@@ -1,84 +1,99 @@
-# Yerel greedy token bloğu doğrulayıcısı
+# Native greedy token-block verifier
 
-Bu deneysel C++ adaptörü, gerçek llama.cpp hedef modelinin KV belleği üzerinde
-aday token bloğunu değerlendirir. Windows x64, llama.cpp commit `59b716523` ve
-Qwen3-0.6B Q4_0 ile doğrulandı. Çalışan sohbet geçidine bağlı değildir;
-ayrı bir [deneysel loopback servisi](../docs/verifier-protocol.md) vardır.
+> Türkçe: [README.tr.md](README.tr.md)
 
-## Gerçekleştirilen işlem
+This experimental C++ adapter evaluates a candidate token block against the KV cache of a real llama.cpp
+target model. It was verified on Windows x64 with llama.cpp commit `59b716523` and Qwen3-0.6B Q4_0. It is
+not wired into the running chat gateway; there is a separate
+[experimental loopback service](../docs/verifier-protocol.md).
 
-`GreedyVerifier::reset()` prompt'u hedef motora işler. `verify(draft, budget)`:
+## What it does
 
-1. Aday token aralığını, 1–8 token blok uzunluğunu ve bağlam kapasitesini doğrular.
-2. İlk aday için önceden hesaplanan hedef logits'ini kullanır; tüm aday bloğu
-   tek `llama_decode` çağrısında işler ve gerekli her konumun logits'ini alır.
-3. Hedef argmax tokenlarıyla eşleşen en uzun prefix'i kabul eder. İlk uyumsuzlukta
-   düzeltme tokenını, tüm adaylar kabul edilirse sonraki tokenı seçer.
-4. `llama_memory_seq_rm` ile reddedilen veya çıktı bütçesi dışında kalan suffix'i
-   gerçek KV belleğinden kaldırır. Düzeltme/sonraki token için tek ek decode yapar.
-5. KV son konumunu işlenen token sayısıyla kontrol eder. Kabul edilen EOS üretimi
-   sonlandırır; yanlış önerilen EOS ise kabul edilmez. Sıfır bütçe durumu değiştirmez.
+`GreedyVerifier::reset()` feeds the prompt to the target engine. `verify(draft, budget)`:
 
-Motor hatası veya desteklenmeyen rollback, oturumu kullanılamaz işaretler;
-`reset()` çağrılmadan devam edilemez. Bu, hata sonrası sessiz KV bozulmasını önler;
-dayanıklı işlem günlüğü veya ağ seviyesinde atomik commit değildir.
+1. Validates the candidate token range, a block length of 1–8 tokens, and the context capacity.
+2. Uses the target logits already computed for the first candidate, processes the whole candidate block
+   in a single `llama_decode` call, and takes the logits at every position it needs.
+3. Accepts the longest prefix that matches the target's argmax tokens. At the first mismatch it picks the
+   correction token; if all candidates are accepted, it picks the next token.
+4. Removes the rejected suffix, or the part beyond the output budget, from the real KV cache with
+   `llama_memory_seq_rm`, then runs one extra decode for the correction or next token.
+5. Checks the final KV position against the number of processed tokens.
+   - An accepted EOS ends generation; a wrongly proposed EOS is not accepted.
+   - A zero budget leaves the state unchanged.
 
-## Derleme ve test
+An engine error or an unsupported rollback marks the session unusable; nothing continues until `reset()`
+is called. This prevents silent KV corruption after a failure. It is not a durable transaction log or a
+network-level atomic commit.
 
-Ön koşul: MinGW-w64 `g++` PATH üzerinde; mevcut Lemonade CPU runtime'ı veri klasöründe (`LEMONMESH_DATA_ROOT`, `LemonMesh Ekstra` veya `D:\LemonMesh`).
-Model/DLL indirmez. Eksikse yalnızca aynı commit'e ait yedi küçük başlık dosyasını
-`artifacts/native/include` altına indirir. Farklı engine commit'ini reddeder.
+## Build and test
+
+Prerequisites:
+
+- MinGW-w64 `g++` on PATH;
+- the existing Lemonade CPU runtime in the data folder (`LEMONMESH_DATA_ROOT`, `LemonMesh Ekstra` or
+  `D:\LemonMesh`).
+
+Nothing downloads models or DLLs. If missing, only the seven small headers from the same commit are
+downloaded into `artifacts/native/include`, and a different engine commit is refused.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-native-verifier.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-native-verifier.ps1
 ```
 
-Özel yollar için `-RuntimeDir`, `-ModelPath`, `-ReportPath` kullanılabilir.
-Komutlardaki execution policy yalnızca açılan PowerShell sürecine uygulanır;
-bu bilgisayarda PowerShell 5.1'in varsayılan betik kısıtı nedeniyle gereklidir.
-Test başlamadan en az 1 GiB kullanılabilir RAM aranır. Test 120 saniyede
-tamamlanmazsa yalnızca kendi oluşturduğu süreç durdurulur. Mevcut servisler korunur.
-Eski raporların üzerine yazılmaz. DLL bağımlılık yolu yalnızca test süresince
-ayarlanır ve sonunda geri yüklenir.
+`-RuntimeDir`, `-ModelPath` and `-ReportPath` accept custom paths. The execution policy in the commands
+applies only to the PowerShell process being started; it is needed because of Windows PowerShell 5.1's
+default script restriction.
 
-Kaynak kod `native/` altında, exe, motor başlıkları ve günlükler Git dışında
-`artifacts/` altında kalır. Adaptör pinned sürümde hâlâ bulunan eski batch C API'sini
-kullanır; motor sürümü değişince yeniden uyumluluk kontrolü gerekir.
+Safeguards:
 
-## 5 Aralık 2026 sonucu
+- At least 1 GiB of available RAM is required before the test starts.
+- If the test does not finish in 120 seconds, only the process it created is stopped; existing services
+  are left alone.
+- Earlier reports are never overwritten.
+- The DLL search path is set only for the duration of the test and restored afterwards.
 
-30 senaryo grubunun tamamı gerçek CPU modeli üzerinde geçti:
+Source code lives in `native/`. The exe, the engine headers and the logs stay in `artifacts/`, outside git.
+The adapter uses the older batch C API, which is still present in the pinned version; a different engine
+version needs a fresh compatibility check.
 
-- Üç prompt için tüm adayların doğru olması ve 0., 2., 3. konumdaki hatalar.
-- Kabul edilen çıktı ve sonraki sekiz tokenın bağımsız normal greedy koşuyla eşleşmesi.
-- Ardışık bloklarda durum devamlılığı ve KV son konumu.
-- Çıktı bütçesi, sıfır bütçe, 1 ve 8 token blok sınırları.
-- Boş, negatif, sözlük dışında ve fazla uzun blokların durumu değiştirmeden reddi.
-- Gerçek EOS ile durma; yanlış taslak EOS'un reddi; EOS sonrasında değişmezlik.
-- Bağlam taşmasının KV durumunu değiştirmeden reddedilmesi.
+## Result, December 5, 2026
 
-Rapor: `artifacts/native-verification-ps51-verified-2026-12-05.json`.
-Raporda model, llama DLL ve test exe SHA256 değerleri, motor sürümü ve geçen senaryolar bulunur.
-Derleme ve test betikleri Windows PowerShell 5.1 üzerinde de doğrulandı.
+All 30 scenario groups passed on the real CPU model:
 
-## Kanıtın sınırı
+- all candidates correct, and errors at positions 0, 2 and 3, for three prompts;
+- accepted output plus the next eight tokens matching an independent normal greedy run;
+- state continuity across consecutive blocks, and the final KV position;
+- the output budget, a zero budget, and 1- and 8-token block limits;
+- empty, negative, out-of-vocabulary and over-long blocks rejected without changing state;
+- stopping on a real EOS, rejecting a wrong draft EOS, and no change after EOS;
+- context overflow rejected without changing the KV state.
 
-Adaylar test için normal hedef çıktısından hazırlanır; yanlış adaylar kontrollü
-olarak eklenir. Bu bir oracle test fixture'ıdır, bağımsız draft model değildir.
-Hedef değerlendirme ve KV rollback gerçektir; hızlanma, ağ üzerinden çıkarım veya
-olasılıklı örnekleme doğruluğu iddiası yoktur. Eşleşme denenen model/quantization,
-promptlar ve argmax üretimi için ölçülmüştür; tüm modeller için garanti değildir.
+Report: `artifacts/native-verification-ps51-verified-2026-12-05.json`. It includes the SHA256 of the
+model, the llama DLL and the test exe, the engine version, and the passing scenarios. The build and test
+scripts were also verified on Windows PowerShell 5.1.
 
-Native oturum tek sahipli ve tek sequence'lidir; thread-safe değildir. Python
-loopback katmanı erişimi seri hale getirir ve oturum kimliği, sürüm/offset,
-tekrar istekleri ile hedef/prefix eşleşmesini kontrol eder. İsteğe bağlı Bearer
-anahtarı HTTP katmanındadır; native pipe yalnızca sahip süreç tarafından kullanılır.
-Maksimum bağlam 512, blok uzunluğu 8'dir; grammar, penalties, temperature sampling
-ve özel sampler zincirleri bu doğrulayıcının kapsamında değildir.
+## Limits of the evidence
 
-Sınırlı loopback oturum protokolü ve ayrı Q2_K taslak modeliyle doğruluk deneyi
-tamamlandı. [Bağımsız taslak deneyi](../docs/independent-draft.md) bellek sınırını
-ve model değiştirme maliyetini açıklar. Native oracle testleri ayrıca korunur.
+Candidates for the test are prepared from normal target output, with wrong candidates injected in a
+controlled way. That is an oracle test fixture, not an independent draft model.
 
-Kaynak arayüz: [llama.h — 59b716523](https://github.com/ggml-org/llama.cpp/blob/59b716523/include/llama.h).
+- **What is real:** target evaluation and KV rollback.
+- **Not claimed:** a speed-up, network inference, or correctness for probabilistic sampling.
+- **Scope of the match:** measured for the model, quantisation, prompts and argmax generation tried; it is
+  not a guarantee for every model.
+
+The native session has a single owner and a single sequence, and is not thread-safe. The Python loopback
+layer serialises access and checks the session ID, version and offset, request replays, and the
+target/prefix match. The optional Bearer key lives in the HTTP layer; the native pipe is used only by the
+owning process.
+
+The maximum context is 512 and the block length 8. Grammar, penalties, temperature sampling and custom
+sampler chains are outside this verifier's scope.
+
+The bounded loopback session protocol and the correctness experiment with a separate Q2_K draft model
+were completed. The [independent draft experiment](../docs/independent-draft.md) explains the memory
+limit and the cost of swapping models. The native oracle tests are kept separately.
+
+Source interface: [llama.h at 59b716523](https://github.com/ggml-org/llama.cpp/blob/59b716523/include/llama.h).

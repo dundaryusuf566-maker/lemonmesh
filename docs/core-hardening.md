@@ -1,63 +1,75 @@
-# Çekirdek sağlamlaştırması — 0.2.1
+# Core hardening (0.2.1)
 
-## Tamamlanan düzeltmeler
+> Türkçe: [core-hardening.tr.md](core-hardening.tr.md)
 
-**Servis canlılığı ve model hazırlığı ayrıldı.** Önceki sürüm `/health` HTTP 200
-olduğunda düğümü bütün yapılandırılmış modeller için kullanılabilir sayıyordu.
-`health_mode="lemonade"` artık `all_models_loaded` içinden yalnızca model adı
-eşleşen, `loaded=true`, `backend_alive=true`, `backend_health="ready"` kayıtları
-kabul eder. Eksik/bozuk/aşırı büyük sağlık yanıtı hazır sayılmaz. Bir düğümde A
-hazırken B hazır değilse B istekleri A'nın durumuna dayanarak gönderilmez.
+## Fixes
 
-Model yoksa veya yükleniyorsa istek 503 alır; otomatik soğuk yükleme yapılmaz.
-Bu, RAM baskısında beklenmedik model yüklemesini de önler. Başlatıcı modeli
-önceden yükler. `/mesh/status` artık `ready_models`, `health_mode`, `health_error`
-alanlarını içerir. `/health` canlılık, `/ready` en az bir hazır model bilgisidir.
-`/ready` boş kapasite/RAM garantisi değildir. `/v1/models` yapılandırılmış model
-listesi olarak kalır. Diğer uyumlu sunucular için varsayılan `basic` davranışı
-korunur; örnek ve bu bilgisayarın yerel yapılandırması `lemonade` kullanır.
+**Service liveness and model readiness are now separate.**
 
-**Yarım SSE akışı artık başarı sayılmaz.** Önceki sürüm upstream EOF'yi başarılı
-tamamlanma kabul ediyordu. Yeni izleyici parçalanmış paketleri, CRLF satırlarını,
-yorumları ve çok satırlı data olaylarını takip eder. Tam bir `[DONE]` olayı
-gerektirir. JSON hata olayı, bozuk olay, 1 MiB'ı aşan olay veya erken EOF hata
-sayılır. İstemciye baytlar değiştirilmeden aktarılır; başlamış akışa ikinci HTTP
-durumu veya yapay tamamlanma eklenmez. Content-Length verilen normal yanıtta
-eksik gövde de hata sayılır. Kapasite `finally` içinde serbest bırakılır; POST
-başka düğüme tekrar gönderilmez.
+- **Before:** the node counted as available for every configured model as soon as `/health` returned
+  HTTP 200.
+- **Now:** with `health_mode="lemonade"`, the only entries from `all_models_loaded` that count are those
+  whose model name matches and that have `loaded=true`, `backend_alive=true` and `backend_health="ready"`.
+  0.3.0 also accepts `"busy"`; see [mesh-validation.md](mesh-validation.md).
+- **Bad health replies:** a missing, malformed or oversized health response never counts as ready.
+- **Per model:** if model A is ready on a node and model B is not, requests for B are not sent on the
+  strength of A's state.
 
-İstemci kopması gelen akış parçaları arasında kontrol edilir. `[DONE]` alındıktan
-sonra upstream EOF beklenmez. Upstream tamamen sessizse `read1` bloklanabilir;
-bu sürüm her durumda hızlı iptal garantisi **vermez**.
+If the model is missing or still loading, the request gets 503. No automatic cold load is triggered,
+which also prevents unexpected model loads under RAM pressure; the launcher preloads the model.
 
-## Doğrulama
+- `/mesh/status` now includes `ready_models`, `health_mode` and `health_error`.
+- `/health` reports liveness. `/ready` reports whether at least one model is ready; it does not
+  guarantee free capacity or RAM.
+- `/v1/models` remains the configured model list.
+- For other OpenAI-compatible servers the default `basic` behaviour is kept. The example config and this
+  PC's local config use `lemonade`.
 
-72 Python testi geçti. Yeni kontroller model olmaması, yanlış model, ölü arka uç,
-hazırdan yüklenmemiş duruma geçiş, eksik metadata, parçalanmış SSE, eksik DONE,
-hata olayı, olay boyutu sınırı ve yarım akıştan sonra kapasitenin yeniden
-kullanılmasını kapsar. Test backend'leri gerçek model kanıtıyla karıştırılmaz.
+**A half-finished SSE stream no longer counts as success.**
 
-Yeni kod geçici geçitte gerçek Lemonade JSON/SSE ile doğrulandı. Ardından boşta
-olan proje geçidi 0.2.1 ile yeniden başlatıldı; Lemonade/model durdurulmadı.
-`/health` sürümü 0.2.1, `/ready` hazır model olarak Qwen3-0.6B-GGUF döndürdü.
-Çalışan 8081 geçidinden JSON/SSE kontrolleri yeniden geçti.
+- **Before:** an upstream EOF was treated as successful completion.
+- **Tracking:** the new tracker follows fragmented packets, CRLF lines, comments and multi-line `data`
+  events, and requires a complete `[DONE]` event.
+- **Failures:** a JSON error event, a malformed event, an event over 1 MiB and an early EOF all count as
+  failures. For a normal response with Content-Length, a short body is a failure too.
+- **Forwarding:** bytes are passed to the client unchanged. A stream that has already started gets no
+  second HTTP status and no artificial completion.
+- **Capacity:** released in `finally`. A POST is never resent to another node.
 
-## 9/10 hedefi için hâlâ açık koşullar
+Client disconnects are checked between incoming stream chunks, and upstream EOF is no longer awaited after
+`[DONE]`. A completely silent upstream could still block `read1`; this release did **not** guarantee fast
+cancellation in every case. That came in [0.2.2](request-lifecycle.md).
 
-Bu sürüm için 9/10 veya üretime hazır puanı ilan edilmiyor. Kalan işler:
+## Verification
 
-- Sessiz upstream ve başlık bekleme aşamasında hızlı iptal; ayrı bağlantı/ilk
-  token/idle/toplam süre bütçeleri [0.2.2'de tamamlandı](request-lifecycle.md).
-  İşletim sistemi DNS çözümlemesinin kesilememesi ayrı sınırlamadır.
-- Dinleyici başına HTTP handler sınırı ve kuyrukta sağlık yenilemesi
-  [0.2.3'te tamamlandı](resource-limits.md). Yönetim uçlarına ayrılmış slot ve
-  ilk sağlık kontrolüne toplam süre bütçesi halen yoktur. Hazırlık anlık
-  görüntüdür, sonraki çıkarımın kesin başarısı değildir.
-- Uzun bağlam, kod ve çoklu ajan iş yüklerinde hata/iptal/baskı testleri.
-  İlk [gerçek kullanım kontrolleri](workload-validation.md) tamamlandı; 705 token
-  girdi ve dört eşzamanlı sohbetin ötesinde uzun süreli yük doğrulaması halen açık.
-- İki cihaz ve farklı Lemonade sürümlerinde uyumluluk doğrulaması.
-- Normal JSON cevapların şema/doğruluk denetimi ve toplam yanıt boyutu sınırları.
+72 Python tests passed. The new checks cover:
 
-Bu aşama güvenilirlik düzeltmesidir; token/s veya model cevap kalitesinde kazanç
-iddiası yoktur. Sonraki öncelik sınırlı bağlantı ve iptal/süre bütçeleridir.
+- a missing model, a wrong model and a dead backend;
+- a transition from ready to unloaded, and missing metadata;
+- fragmented SSE, a missing DONE, an error event and the event size cap;
+- capacity reuse after a half-finished stream.
+
+Test backends are not presented as real-model evidence.
+
+The new code was verified against real Lemonade JSON/SSE through a temporary gateway. The idle project
+gateway was then restarted on 0.2.1 without stopping Lemonade or the model. `/health` reported version
+0.2.1, and `/ready` reported Qwen3-0.6B-GGUF as the ready model. JSON/SSE checks passed again through the
+running gateway on port 8081.
+
+## Conditions that were still open at the time
+
+- **Fast cancellation:** fast cancellation while waiting on a silent upstream or on headers, with separate
+  connect, first-token, idle and total budgets, was [completed in 0.2.2](request-lifecycle.md).
+  Operating-system DNS resolution cannot be interrupted; that is a separate limit.
+- **Handler cap:** a per-listener HTTP handler cap and health refresh while queued were
+  [completed in 0.2.3](resource-limits.md). There is still no reserved slot for management endpoints and
+  no total time budget for the first health check. Readiness is a snapshot, not a promise that the next
+  inference will succeed.
+- **Workloads:** error, cancellation and pressure tests with long-context, code and multi-agent workloads.
+  The first [real workload checks](workload-validation.md) were completed; long-running load validation
+  beyond 705-token inputs and four concurrent chats remains open.
+- **Compatibility:** checks on two devices and on other Lemonade versions. Two-node checks on one laptop
+  were added in 0.3.0; see [mesh-validation.md](mesh-validation.md).
+- **JSON responses:** schema and correctness checks for plain JSON responses, and total response size limits.
+
+This stage was a reliability fix. It claims no gain in tokens/s or in model answer quality.

@@ -1,13 +1,36 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "lemonmesh"
 version = "0.3.0"
-description = "A lightweight, capacity-aware gateway for Lemonade inference servers"
+description = "One OpenAI-compatible endpoint for every Lemonade server: speed- and context-aware routing, standby failover, a live status page"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "dundaryusuf566-maker" }]
 requires-python = ">=3.11"
 dependencies = []
+keywords = ["lemonade", "llm", "local-ai", "inference", "gateway", "llama.cpp", "amd", "openai-compatible"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Internet :: Proxy Servers",
+]
+
+[project.urls]
+Homepage = "https://dundaryusuf566-maker.github.io/lemonmesh/"
+Source = "https://github.com/dundaryusuf566-maker/lemonmesh"
+Changelog = "https://github.com/dundaryusuf566-maker/lemonmesh/blob/main/CHANGELOG.md"
+Measurements = "https://github.com/dundaryusuf566-maker/lemonmesh/blob/main/docs/mesh-validation.md"
 
 [project.scripts]
 lemonmesh = "lemonmesh.__main__:main"

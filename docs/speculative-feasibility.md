@@ -1,100 +1,110 @@
-# Speculative decoding fizibilitesi — 5 Aralık 2026
+# Speculative decoding feasibility (December 5, 2026)
 
-## Karar
+> Türkçe: [speculative-feasibility.tr.md](speculative-feasibility.tr.md)
 
-Yerel motor seviyesinde speculative decoding çalışıyor. Ağ üzerinden küçük bir
-taslak model ile büyük bir hedef modeli birleştiren LemonMesh özelliği henüz yok.
-İncelenen standart HTTP API'leri bu işi yalnızca sohbet isteklerini yönlendirerek
-kurmak için yeterli görünmüyor. Motor adaptörü ve sınırlı loopback protokolü
-tamamlandı; [bağımsız Q2_K taslak deneyi](independent-draft.md) ayrı belgelenir.
+## Decision
 
-## İncelenen sürüm ve kanıt
+Speculative decoding works at the local engine level. A LemonMesh feature that combines a small draft model
+and a large target model over the network does not exist yet. The standard HTTP APIs we examined do not
+look sufficient to build this only by routing chat requests.
+
+The engine adapter and a bounded loopback protocol are complete. The
+[independent Q2_K draft experiment](independent-draft.md) is documented separately.
+
+## Version examined, and evidence
 
 - Lemonade: 2026.50.5.
-- Kurulu llama.cpp: 1.1.0-dev, build 12973, commit `59b716523`.
-- CPU: Ryzen 5 5600H; deneyde 6 iş parçacığı, 1024 bağlam, tek slot.
-- Model: mevcut Qwen3-0.6B Q4_0; yeni ağırlık indirilmedi.
+- Installed llama.cpp: 1.1.0-dev, build 12973, commit `59b716523`.
+- CPU: Ryzen 5 5600H; 6 threads, 1024 context, one slot in the experiment.
+- Model: the existing Qwen3-0.6B Q4_0; no new weights were downloaded.
 
-Kurulu çalıştırılabilir dosyanın `--help` çıktısı `draft-simple` ve `ngram-simple`
-dahil çeşitli speculative türlerini listeliyor. Model taslağı `--spec-draft-model`
-ile yerel model dosyası olarak veriliyor. İncelenen sürümün draft uygulaması süreç
-içindeki model bağlamına erişiyor ve tokenizer uyumluluğunu denetliyor.
-[Sürüme sabitlenmiş speculative uygulaması](https://github.com/ggml-org/llama.cpp/blob/59b716523/common/speculative.cpp)
+**Speculative types.** The installed binary's `--help` lists several speculative types, including
+`draft-simple` and `ngram-simple`. A draft model is passed as a local file with `--spec-draft-model`. In
+this version the draft implementation works on the model context inside the same process and checks
+tokenizer compatibility.
+[Version-pinned speculative implementation](https://github.com/ggml-org/llama.cpp/blob/59b716523/common/speculative.cpp)
 
-İstek şemasında `speculative.type` dahil istek bazlı speculative ayarlar `#if 0`
-içinde devre dışı. Bu nedenle istek gövdesine alan eklemenin özelliği etkinleştirdiğini
-varsayamayız. Deney motor başlatma bayraklarını kullanır.
-[İstek şeması](https://github.com/ggml-org/llama.cpp/blob/59b716523/tools/server/server-schema.cpp)
+**Per-request settings.** In the request schema, per-request speculative settings, including
+`speculative.type`, are disabled inside `#if 0`. So adding a field to the request body cannot be assumed
+to enable the feature; the experiment uses engine start-up flags instead.
+[Request schema](https://github.com/ggml-org/llama.cpp/blob/59b716523/tools/server/server-schema.cpp)
 
-Lemonade'in belgelenmiş llama.cpp uçları tokenize ve slot önbelleği işlemlerini
-içeriyor. İncelenen motor HTTP rota tablosunda dışarıdan önerilen token bloğunu
-doğrulama/commit/rollback için özel bir uç bulunmadı. Bu, tüm çatalların veya gelecekteki
-sürümlerin böyle bir arayüz sunamayacağı anlamına gelmez.
+**No verify endpoint.** Lemonade's documented llama.cpp endpoints include tokenize and slot cache
+operations. The engine's HTTP route table has no endpoint for verifying, committing or rolling back an
+externally proposed token block. That does not mean no fork or future version can offer such an interface.
 [Lemonade API](https://lemonade-server.ai/docs/api/llamacpp/),
-[Motor rotaları](https://github.com/ggml-org/llama.cpp/blob/59b716523/tools/server/server.cpp)
+[engine routes](https://github.com/ggml-org/llama.cpp/blob/59b716523/tools/server/server.cpp)
 
-## Yapılan gerçek deney
+## The real experiment
 
-`scripts/speculative-probe.py`, kurulu motoru geçici localhost süreçlerinde
-`none → ngram-simple → ngram-simple → none` sırasıyla çalıştırır. Her süreçte
-8 tokenlık ısınma isteği dışarıda bırakılır. İki iş yükü, 96 token üst sınırı,
-temperature=0, seed=123 ve `cache_prompt=false` kullanılır. N-gram eşleşme uzunluğu
-3, taslak uzunluğu 8'dir. Normal Lemonade ve LemonMesh yapılandırmaları değiştirilmez.
+`scripts/speculative-probe.py` runs the installed engine in temporary localhost processes in the order
+`none → ngram-simple → ngram-simple → none`.
 
-N-gram yöntemi token geçmişinden aday üretir; ikinci bir sinir ağı veya ağ üzerinden
-taslak üretimi değildir. `--spec-synth-*` kullanılmadı. Prometheus sayaçlarının istek
-öncesi/sonrası farkları gerçek taslak ve kabul sayısını verir. Eksik sayaç sıfır
-varsayılmaz. Her süreç deney sonunda kapatılır.
+- **Warm-up:** an 8-token warm-up request in each process is excluded.
+- **Sampling:** two workloads, a 96-token cap, temperature 0, seed 123 and `cache_prompt=false`.
+- **N-gram settings:** match length 3, draft length 8.
+- **Isolation:** the normal Lemonade and LemonMesh configurations are not touched.
 
-| İş yükü | Normal süre medyanı | N-gram süre medyanı | Taslak/kabul (her örnek) |
+The n-gram method proposes candidates from the token history. It is not a second neural network and not
+network-side drafting, and `--spec-synth-*` was not used.
+
+Prometheus counter deltas before and after each request give the real number of drafted and accepted
+tokens. A missing counter is not assumed to be zero, and every process is shut down at the end.
+
+| Workload | Normal median time | N-gram median time | Drafted / accepted (per sample) |
 |---|---:|---:|---:|
-| Tekrarlı girdi | 1,678 s | 1,395 s | 9 / 2 (%22,2) |
-| Normal açıklama | 1,234 s | 1,291 s | 21 / 5 (%23,8) |
+| Repetitive input | 1.678 s | 1.395 s | 9 / 2 (22.2 %) |
+| Normal explanation | 1.234 s | 1.291 s | 21 / 5 (23.8 %) |
 
-Her iş yükünde dört çalıştırmanın üretilen token dizileri aynıydı. Bu yalnızca
-denenen greedy örneklerde eşleşme kanıtıdır. Her mod/iş yükünde iki örnek vardır;
-işletim sistemi dosya önbelleği, ısıl durum ve arka plan yükü temizlenmedi. Tekrarlı
-istem, çıktının mutlaka tekrarlı olacağını garanti etmez; düşük kabul oranı da bunu
-gösteriyor. Bu sonuçlardan genel hızlanma veya LAN performansı iddiası çıkarmıyoruz.
+For each workload, the generated token sequences of all four runs were identical. That only shows
+agreement on the greedy samples tried.
 
-Ham rapor: `artifacts/speculative-probe-2026-12-05.json`.
-Sürüm, model SHA256, başlatma komutları, token hash'leri, sayaçlar, süreler ve model
-çıktıları raporda tutulur. Çalıştırma günlükleri aynı dizinde `.run-N.log` dosyalarıdır.
+- **Sample size:** each mode and workload had two samples.
+- **Not controlled:** the OS file cache, thermal state and background load were not cleared.
+- **Repetitive prompts:** a repetitive prompt does not guarantee repetitive output, as the low acceptance
+  rate shows.
 
-## Adaptör sınırı ve ilerleme
+No general speed-up or LAN performance is claimed from these results.
 
-Yerel greedy blok doğrulama/KV geri alma çekirdeği artık uygulanmış ve 30 gerçek
-motor senaryosunda doğrulanmıştır. [Native adaptör](../native/README.md) kapsamı ve
-yeniden çalıştırma adımlarını açıklar. Sınırlı [loopback oturum protokolü](verifier-protocol.md)
-de gerçek worker üzerinde doğrulandı; çok cihazlı ağ dağıtımı henüz yapılmadı.
+Raw report: `artifacts/speculative-probe-2026-12-05.json`. It records the versions, the model SHA256, the
+start commands, token hashes, counters, timings and model outputs. Run logs are the `.run-N.log` files
+next to it.
 
-İlk kapsam greedy decoding olacak; olasılıklı örnekleme ayrı aşamadır.
+## Adapter scope and progress
 
-1. Hedef motor oturumu açılır: model/tokenizer parmak izi, bağlam sınırı ve üretim
-   ayarları sabitlenir. Taslak ve hedef aynı token kimliklerini kullanmalıdır.
-2. Taslak tarafı en fazla k aday token gönderir. İstek oturum sürümü, işlenen token
-   konumu, prefix özeti ve tekrarları ayırt eden işlem kimliği taşır.
-3. Hedef motor adayların konumlarını toplu değerlendirir; greedy hedefle eşleşen
-   en uzun prefix'i belirler. İlk uyumsuzlukta düzeltme tokenını, tümü eşleşirse
-   uygun sonraki tokenı üretir; EOS ve çıktı sınırı ayrıca korunur.
-4. Reddedilen suffix'in KV durumu geri alınır. Kabul edilen prefix ve sonraki token
-   oturum sürümüyle atomik olarak işlenir. Taslak tarafının bağlamı aynı noktaya çekilir.
-5. Timeout/yeniden gönderme, önceki adımı ikinci kez işlemez. Bağlam kayması sessizce
-   kabul edilmez; yeniden senkronizasyon gerekir.
+The local greedy block verification and KV rollback core is now implemented and verified in 30 real
+engine scenarios. The [native adapter](../native/README.md) describes its scope and how to re-run it. The
+bounded [loopback session protocol](verifier-protocol.md) was also verified against the real worker.
+Multi-device network deployment has not been done.
 
-Doğrulama, normal token-token üretimle eşdeğerlik testinden geçmeden ağ protokolüne
-taşınmayacak. Yalnızca hedef modele normal sohbet isteği gönderip çıktıları sonradan
-karşılaştırmak, bu adaptörün yerini tutmaz ve hızlandırılmış doğrulama sayılmaz.
+The first scope is greedy decoding; probabilistic sampling is a separate stage.
 
-Olasılıklı decoding için ayrıca taslak/hedef dağılımları, doğru kabul testi ve
-ret durumundaki düzeltme örneklemesi gerekir. Greedy eşleştirmeyi bu modun doğruluğu
-olarak sunmayacağız.
+1. **Open a session on the target engine.** Model and tokenizer fingerprints, the context limit and the
+   generation settings are fixed. Draft and target must use the same token IDs.
+2. **Propose candidates.** The draft side sends at most k candidate tokens. The request carries the
+   session version, the processed token position, a prefix digest and an operation ID that tells retries
+   apart.
+3. **Verify in one batch.** The target evaluates the candidate positions together and finds the longest
+   prefix that matches greedy target decoding. At the first mismatch it produces the correction token; if
+   all match, the next token. EOS and the output limit are guarded separately.
+4. **Roll back the rejected suffix.** Its KV state is removed. The accepted prefix and the next token are
+   committed atomically with the session version, and the draft side's context is moved to the same point.
+5. **Handle timeouts safely.** A timeout or resend never applies a previous step twice. Context drift is
+   never silently accepted; it requires resynchronisation.
 
-Basit sıralı maliyet modeli: `taslak üretimi + ağ turu/serileştirme + toplu doğrulama
-ve geri alma`, aynı miktardaki normal hedef üretiminden kısa olmalı. Kabul oranı,
-blok uzunluğu ve ağ gecikmesi birlikte ölçülmeden hız kazancı varsayılmayacak.
+Verification will not move to a network protocol before it passes equivalence tests against normal
+token-by-token generation. Sending normal chat requests to the target and comparing outputs afterwards
+does not replace this adapter and does not count as accelerated verification.
 
-Mevcut çalışan sürümde n-gram otomatik açılmadı. Aynı süreçte küçük aday bloklarını
-doğrulama ve KV geri alma ile loopback oturum protokolü tamamlandı. Tokenizer
-uyumlu Q2_K taslak kaynağı üç gerçek istemde doğrulandı. [Taslak KV güncellemesi](draft-kv-sync.md)
-6 Aralık'ta tamamlandı; tek model resident modu hız deneyi değildir.
+Probabilistic decoding additionally needs the draft and target distributions, a correct acceptance test
+and correction sampling on rejection. Greedy matching will not be presented as correctness for that mode.
+
+**Cost model.** The sequential cost `draft generation + network round trip / serialisation + batched
+verification and rollback` must be shorter than producing the same tokens normally on the target. No
+speed-up is assumed until acceptance rate, block length and network latency are measured together.
+
+**Where it stands.** In the running release, n-gram is not enabled automatically. Verifying small
+candidate blocks and rolling back KV in-process, plus the loopback session protocol, are complete. A
+tokenizer-compatible Q2_K draft source was verified on three real prompts. The
+[draft KV update](draft-kv-sync.md) was completed on December 6; the single-model resident mode is not a
+speed experiment.

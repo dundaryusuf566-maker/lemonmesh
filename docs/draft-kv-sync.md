@@ -1,18 +1,26 @@
-# Taslak KV güncellemesi — 6 Aralık 2026
+# Draft KV update (December 6, 2026)
 
-Resident taslak modeli ilk blokta prompt'u yükler. Sonraki bloklarda `SYNC`,
-mevcut taslak dizisi ile hedefin onayladığı dizinin ortak önekini korur, farklı
-suffix'i `llama_memory_seq_rm` ile siler ve yalnızca eksik token'ları işler.
-Tam kabulde bonus token eklenir; ret durumunda düzeltme işlenir. Yalnızca
-kısaltmada sonraki logits'i yenilemek için son kalan token tekrar hesaplanır.
-Aynı diziyle SYNC çağrısı decode yapmaz. EOS silinirse üretim devam edebilir.
+> Türkçe: [draft-kv-sync.tr.md](draft-kv-sync.tr.md)
 
-Native hata durumunda bağlam geçersizleşir; reset gerekir. SYNC özel worker
-pipe'ındadır, HTTP'ye yeni bir endpoint eklenmedi. Uzunluk 1..511 token'dır.
-Sayaç `decoded_tokens`, native decode'a gönderilen token sayısını ölçer;
-KV aktarım byte'ı, süre veya tüm sistemin iş yükü değildir.
+The resident draft model loads the prompt at the first block. At later blocks, `SYNC`:
 
-## Kullanım
+- keeps the common prefix of the current draft sequence and the target-approved sequence;
+- deletes the differing suffix with `llama_memory_seq_rm`;
+- processes only the missing tokens.
+
+What it processes depends on the outcome:
+
+- **On full acceptance:** the bonus token is added.
+- **On rejection:** the correction is processed.
+- **Only when shortening:** the last remaining token is recomputed, to refresh the next logits.
+- **Same sequence:** a SYNC call with an unchanged sequence decodes nothing.
+- **EOS removed:** if an EOS is removed, generation can continue.
+
+After a native error the context is invalid and a reset is required. SYNC lives on the private worker
+pipe; no new HTTP endpoint was added. Lengths are 1..511 tokens. The `decoded_tokens` counter measures
+tokens sent to native decode; it is not KV transfer bytes, time, or whole-system work.
+
+## Usage
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-native-verifier.ps1
@@ -20,60 +28,71 @@ $target = (Get-ChildItem "$env:LEMONMESH_DATA_ROOT\models" -Recurse -Filter 'Qwe
 python -m lemonmesh draft-experiment --target-model $target --draft-model "$env:LEMONMESH_DATA_ROOT\models\draft\Qwen3-0.6B-Q2_K.gguf" --tokens 16 --output artifacts/my-kv-experiment.json
 ```
 
-Varsayılan `--draft-sync incremental`. Eski davranışı karşılaştırmak için
-`--draft-sync reset` kullanılır. `--serial-models` ile worker çıkarıldıysa KV
-yoktur: istenen önek doğrudan yeniden yüklenir. Bu modda KV kazancı raporlanmaz.
-Eski speculative suffix önce yüklenip sonra silinmez. Model RAM koruması (1 GiB)
-değişmedi; otomatik servis kapatma veya model indirme yapılmaz.
+- **Modes:** the default is `--draft-sync incremental`; use `--draft-sync reset` to compare with the old
+  behaviour.
+- **Serial models:** with `--serial-models` the worker has been unloaded, so there is no KV; the requested
+  prefix is reloaded directly and no KV gain is reported in that mode. An old speculative suffix is never
+  loaded only to be deleted.
+- **Guards:** the 1 GiB RAM guard for models is unchanged. Nothing stops services or downloads models
+  automatically.
 
-## Gerçek ölçüm
+## Real measurement
 
-İki model aynı anda bellekte kaldı; Q2_K taslak ve Q4_0 hedef, üç istemde
-loopback HTTP üzerinden toplam 20 blok işledi. Üretilen 48 token normal hedef
-üretimiyle birebir eşleşti; 72 adaydan 30'u kabul edildi, native hata olmadı.
+Both models stayed resident. The Q2_K draft and the Q4_0 target processed 20 blocks over loopback HTTP
+across three prompts. The 48 generated tokens matched normal target generation exactly; 30 of 72
+candidates were accepted, with no native errors.
 
-| İstem | KV hazırlığında işlenen token | Aynı bloklarda tam reset gereksinimi | Normal hedef | Taslaklı toplam |
+| Prompt | Tokens processed for KV preparation | Full-reset need for the same blocks | Normal target | Total with draft |
 | --- | --- | --- | --- | --- |
-| İngilizce | 14 | 111 | 0,299 s | 0,804 s |
-| Python | 9 | 60 | 0,269 s | 0,633 s |
-| Türkçe | 13 | 103 | 0,274 s | 0,993 s |
-| Toplam | 36 | 274 | 0,841 s | 2,430 s |
+| English | 14 | 111 | 0.299 s | 0.804 s |
+| Python | 9 | 60 | 0.269 s | 0.633 s |
+| Turkish | 13 | 103 | 0.274 s | 0.993 s |
+| Total | 36 | 274 | 0.841 s | 2.430 s |
 
-İlk prompt yüklemesi dahildir. 274, gözlenen blokların önek uzunluklarının
-toplamıdır; ayrıca çalıştırılmış reset koşusunun ölçümü değildir. 36 native
-sayaçlardan ölçüldü. Bu hazırlık işi %86,9 azaldı; aday üretimi ve hedef decode
-bu sayıya dahil değildir. Süreler tek koşunun teşhis verisidir, hız benchmark'ı
-değildir. Taslaklı akış halen yalnızca hedefi çalıştırmaktan yavaştır.
+How to read the token columns:
 
-Test sırasında boşta olan Lemonade modeli geçici çıkarıldı; finally bloğunda
-CPU/context1024/parallel1 ayarlarıyla geri yüklendi. Deney worker'ları kapatıldı.
-RAM uygunluğu anlık duruma bağlıdır; önceki gün iki resident model başlayamamıştı.
+- Both include the initial prompt load.
+- 274 is the sum of the prefix lengths of the observed blocks, not a measured separate reset run.
+- 36 was measured from the native counters.
 
-## Doğrulama ve gözlenen fark
+This preparation work dropped by 86.9 %; candidate generation and target decoding are not included in
+that figure. The times are single-run diagnostic data, not a speed benchmark. The draft path is still
+slower than running the target alone.
 
-İlk test, taslak devamının tam prefill ile birebir eşit olmasını şart koştu ve
-başarısız oldu. Değişmeyen KV'ye yapılan no-op SYNC bile bu karşılaştırmada fark
-gösterdi: aynı ağırlık/önek, farklı decode geçmişinde aynı uzun devamı garanti
-etmiyor. Sayısal neden bu çalışmada ayrıca izole edilmedi. Bu fark gizlenmedi;
-raporda her iki token dizisi tutulur. Taslak adaylarının aynı olması protokolün
-doğruluk şartı değildir; nihai çıktıyı hedefin greedy doğrulaması belirler.
+During the test the idle Lemonade model was unloaded temporarily and reloaded in `finally` with the
+CPU/context 1024/parallel 1 settings, and the experiment workers were shut down. RAM availability depends
+on the moment: the day before, two resident models could not start.
 
-- 21 senaryoda KV son konumu ve işlenen token sayısı kontrol edildi; aynı decode
-  geçmişindeki no-op çıktısı değişmedi. Tam reset devamıyla 15/21 eşleşti.
-- EOS ekleme, üretimin durması ve EOS geri alınca devam etme doğrulandı.
-- Önceki günün kayıtlı hedef yanıtlarıyla 18 blok tekrarlandı: taslak bloklarının
-  13'ü önceki adaylarla aynıydı. Bu kayıt tekrarı canlı hedef testi değildir.
-- Ayrı canlı hedef deneyinde üç istemin nihai çıktısı referansla birebir eşleşti.
-- Eski 30 native doğrulama senaryosu geçti. Python testleri istemci geçişini ve
-  model çıkarıldıktan sonra tam yüklemeye dönülmesini kapsar.
+## Verification and an observed difference
+
+The first test required the draft continuation to equal a full prefill exactly, and it failed. Even a no-op
+SYNC on unchanged KV showed a difference in that comparison: the same weights and prefix, with a different
+decode history, do not guarantee the same long continuation. The numerical cause was not isolated in this
+work.
+
+The difference was not hidden; the report keeps both token sequences. Identical draft candidates are not a
+correctness requirement of the protocol, because the target's greedy verification decides the final output.
+
+- In 21 scenarios, the final KV position and the processed token count were checked. A no-op on the same
+  decode history did not change the output. 15 of 21 matched the full-reset continuation.
+- Adding an EOS, generation stopping, and generation continuing after the EOS is rolled back were verified.
+- 18 blocks were replayed against the previous day's recorded target answers; 13 draft blocks matched the
+  earlier candidates. This replay is not a live target test.
+- In a separate live target experiment, the final output of all three prompts matched the reference
+  exactly.
+- The earlier 30 native verification scenarios passed. Python tests cover the client switch-over and the
+  fallback to a full load after a model was unloaded.
 
 ```powershell
 python scripts/check-draft-sync.py --model "$env:LEMONMESH_DATA_ROOT\models\draft\Qwen3-0.6B-Q2_K.gguf" --output artifacts/my-sync-check.json
 ```
 
-Yerel ham raporlar: `artifacts/draft-kv-checked-2026-12-06.json`,
-`artifacts/draft-kv-measured-2026-12-06.json`,
-`artifacts/native-regression-2026-12-06.json`. İlk başarısız karşılaştırmanın
-tamamlanmamış raporu `artifacts/draft-kv-diagnostic-2026-12-06.json` içinde,
-token farkı çalıştırma çıktısında kayıtlıdır.
-JSON raporlar depoda yayımlanır. Model indirmesi yapılmadı.
+Raw reports:
+
+- `artifacts/draft-kv-checked-2026-12-06.json`
+- `artifacts/draft-kv-measured-2026-12-06.json`
+- `artifacts/native-regression-2026-12-06.json`
+- `artifacts/draft-kv-diagnostic-2026-12-06.json`: the incomplete report of the first failed comparison.
+  The token difference is in the run output.
+
+No model was downloaded.

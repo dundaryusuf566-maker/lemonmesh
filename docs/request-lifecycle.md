@@ -1,60 +1,73 @@
-# İstek yaşam döngüsü — 0.2.2
+# Request lifecycle (0.2.2)
 
-Çıkarım istekleri artık kendilerine ait HTTP/TLS bağlantısını kullanır. İstek
-başına bir watchdog, 50 ms aralıklarla istemci bağlantısını ve süre bütçelerini
-kontrol eder. Süre dolunca veya istemci ayrılınca upstream soketini shutdown/close
-ile keser. Böylece HTTP başlığı veya akış verisi bekleyen okuma uyanır ve
-kapasite handler'ın `finally` bloğunda serbest bırakılır. POST tekrarlanmaz;
-yönlendirme takip edilmez, ortam proxy'si kullanılmaz. TLS doğrulaması açıktır.
+> Türkçe: [request-lifecycle.tr.md](request-lifecycle.tr.md)
 
-## Ayrı süre sınırları
+Each inference request now owns its HTTP/TLS connection. A per-request watchdog checks the client
+connection and the time budgets every 50 ms. When a budget runs out or the client leaves, it cuts the
+upstream socket with shutdown/close. That wakes any read blocked on HTTP headers or stream data, and the
+capacity slot is released in the handler's `finally` block. POSTs are never replayed, redirects are not
+followed, ambient proxies are not used, and TLS verification stays on.
 
-| CLI seçeneği | Varsayılan | Kapsam |
+## Separate time limits
+
+| CLI option | Default | Scope |
 | --- | --- | --- |
-| `--connect-timeout` | 10 s | Upstream bağlantısı ve varsa TLS el sıkışması |
-| `--first-token-timeout` | 60 s | Bağlantı kurulduktan sonra ilk gerçek model çıktısı |
-| `--idle-timeout` | 30 s | İlk çıktıdan sonra upstream gövdesinin sessiz kalması |
-| `--total-timeout` | 300 s | Düğüm kapasitesi alındıktan sonraki tüm upstream işlemi |
+| `--connect-timeout` | 10 s | Upstream connection, plus the TLS handshake if any |
+| `--first-token-timeout` | 60 s | First real model output after the connection is established |
+| `--idle-timeout` | 30 s | Upstream body silent after the first output |
+| `--total-timeout` | 300 s | The whole upstream exchange after a node slot is taken |
 
-Değerler sonlu, pozitif ve en fazla 3600 saniye olmalıdır. Toplam sınır diğer
-sınırları da kesebilir. İstemcinin gövde yüklemesi ve admission/health kuyruğu
-bu toplam süreye dahil değildir; mevcut bağlantı/queue sınırları ayrıdır.
+Values must be finite, positive and at most 3600 seconds. The total limit can also cut the others short.
 
-SSE role bildirimi veya heartbeat ilk çıktı sayılmaz. İçerik, reasoning ya da
-araç çağrısı delta'sı ilk çıktı sayılır. İlk çıktıdan sonra herhangi bir gövde
-verisi idle sayacını yeniler; kesintisiz heartbeat bile toplam sınırı aşamaz.
-Normal JSON yanıtında ilk gövde parçası kullanılır: JSON içindeki ilk token'ın
-üretim anı ağdan ayrı olarak ölçülemez.
+Client body upload and the admission/health queue are not part of the total; they have their own
+connection and queue limits.
+
+What counts as the first output:
+
+- An SSE role announcement or a heartbeat does not count.
+- A content, reasoning or tool-call delta does.
+- For a plain JSON response, the first body chunk is used, because the moment the first token inside a
+  JSON body was generated cannot be observed from the network.
+
+After the first output, any body data resets the idle timer. Even an uninterrupted heartbeat cannot
+outlive the total limit.
 
 ```powershell
 python -m lemonmesh serve --config config.local.toml --port 8081 --connect-timeout 10 --first-token-timeout 60 --idle-timeout 30 --total-timeout 300
 ```
 
-## İstemci ve sayaç davranışı
+## Client and counter behaviour
 
-- Henüz yanıt başlamamışsa upstream süre aşımı 504 döner.
-- Yanıt başladıysa ikinci durum kodu veya yapay `[DONE]` eklenmez; bağlantı
-  kapatılır. İstemci tamamlanmamış akışı hata olarak ele almalıdır.
-- İstemci ayrılmışsa ona yeni hata yanıtı gönderilmez.
-- `/mesh/status`, `upstream_timeouts` ve `lifecycle` sayaçlarını içerir:
-  connect/first_token/idle/total timeout ile client_disconnected.
-- Bir istek aynı anda iki sebeple kesilse bile ilk sebep saklanır. Kapasite,
-  upstream işlemi gerçekten çıktıktan sonra bırakılır.
+- If no response has started, an upstream timeout returns 504.
+- If the response has started, no second status code and no artificial `[DONE]` are added; the connection
+  is closed. Clients must treat an incomplete stream as an error.
+- If the client has left, no error response is sent to it.
+- `/mesh/status` includes `upstream_timeouts` and the `lifecycle` counters: connect, first_token, idle and
+  total timeouts, and `client_disconnected`.
+- If a request is cut for two reasons at once, the first reason is kept. Capacity is released only after
+  the upstream exchange has really ended.
 
-## Doğrulanan durumlar ve sınırlar
+## Verified cases and limits
 
-Yerel gerçek TCP fixture'larıyla başlık göndermeyen sunucu, çıktı vermeden
-heartbeat gönderen sunucu, içerikten sonra sessizleşme, kesintisiz çıktı sırasında
-toplam sınır, başlıktan önce ve akış ortasında istemci kopması sınandı.
-Upstream'in bağlantının kapandığını görmesi ve kapasitenin serbest kalması
-kontrol edildi. Sessiz TLS el sıkışması da connect sınırında kesildi.
-10 yaşam döngüsü testi dahil toplam 82 Python testi geçti. Çalışan geçit 0.2.2'ye
-güncellendi; varsayılanlarla gerçek Lemonade JSON/SSE akışı ayrıca doğrulandı.
-`/mesh/status` dört süre ayarını ve kesilme sayaçlarını döndürdü. Bunlar işletim
-sisteminden bağımsız gecikme garantisi değildir.
+Cases tested with real local TCP fixtures:
 
-Python'un işletim sistemi DNS çözümlemesi soket kapatılarak kesilemez. DNS
-takılırsa süre sebebi kaydedilir ama kapasite çözümleme döndükten sonra bırakılır.
-Mevcut `127.0.0.1` adresi bu sınırlamayı önler. HTTP handler üst sınırı ve kuyrukta
-yeniden sağlık değerlendirmesi [0.2.3'te eklendi](resource-limits.md). Mutlak istemci
-yükleme bütçeleri [0.2.4'te eklendi](upload-limits.md). Şimdilik 9/10 üretim kalitesi iddiası yoktur.
+- a server that never sends headers;
+- a server that sends heartbeats without output;
+- a stream that goes silent after content;
+- the total limit during continuous output;
+- a client that disconnects before headers, and one that disconnects mid-stream.
+
+The checks confirmed that the upstream sees its connection closed and that capacity is released. A silent
+TLS handshake was also cut by the connect limit.
+
+82 Python tests passed, including 10 lifecycle tests. The running gateway was updated to 0.2.2, and real
+Lemonade JSON/SSE was verified again with the defaults. `/mesh/status` returned the four time settings and
+the cut counters. These are not OS-independent latency guarantees.
+
+Python's operating-system DNS resolution cannot be interrupted by closing a socket. If DNS hangs, the
+timeout reason is recorded, but capacity is released only after resolution returns. The configured
+`127.0.0.1` address avoids this.
+
+The HTTP handler cap and re-checking health while queued were
+[added in 0.2.3](resource-limits.md), and absolute client upload budgets [in 0.2.4](upload-limits.md).
+No claim of production quality is made at this stage.

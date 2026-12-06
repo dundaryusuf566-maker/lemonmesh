@@ -2,6 +2,15 @@
 
 > English: [README.md](README.md) (jüri için ana belge). Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
 
+## Kurulum
+
+```powershell
+pip install git+https://github.com/dundaryusuf566-maker/lemonmesh
+lemonmesh demo      # modelsiz deneme: http://127.0.0.1:8080/mesh
+```
+
+Yalnızca Python 3.11+ gerekir; paketin bağımlılığı yoktur ve durum paneli pakete dahildir.
+
 ## 0.3.0 özeti: gerçek, heterojen bir ağ
 
 Tek bir AMD Ryzen 7 6800H dizüstünde iki Lemonade 2026.50.5 düğümüyle doğrulandı: biri CPU, diğeri
@@ -102,7 +111,7 @@ Başlatıcı bu bilgisayardaki yerel yapılandırma içindir; yeni model indirme
 Sağlıklı servisleri yeniden başlatmaz. Başlattığı servisler arka planda açık kalır;
 günlükler `artifacts/stack-*` altındadır. Model hazır olmadan başarılı sayılmaz.
 Ürün akışı normal Lemonade çıkarımını kullanır; yavaş olan native speculative
-deney yolu otomatik açılmaz. [Entegrasyon durumu ve hız kazanımı sınırı](docs/lemonade-integration.md).
+deney yolu otomatik açılmaz. [Entegrasyon durumu ve hız kazanımı sınırı](docs/lemonade-integration.tr.md).
 
 Lemonade taşınabilir çalışma zamanı, model, önbellek, yapılandırma ve günlükler tek bir
 veri klasöründe (`runtime`, `models`, `cache`, `config`, `logs`) tutulur. Klasör sırasıyla
@@ -169,10 +178,10 @@ etkilenir ve kıyaslama sonucu olarak kullanılmamalıdır.
   Başlamış bir akış başarısız olursa bağlantı kapanır; istemci eksik akışı ele almalıdır.
 - SSE akışında tamamlanmış `[DONE]` olayı olmadan bağlantının kapanması başarı
   sayılmaz. Hata/bozuk olaylar başarısız sayılır; yeni JSON yanıtı akışa eklenmez.
-- 0.2.2: [hızlı iptal ve ayrı süre bütçeleri](docs/request-lifecycle.md). Varsayılan
+- 0.2.2: [hızlı iptal ve ayrı süre bütçeleri](docs/request-lifecycle.tr.md). Varsayılan
   bağlantı/ilk çıktı/idle/toplam sınırları 10/60/30/300 saniyedir. Başlamamış
   yanıtta süre aşımı 504; başlamış akışta bağlantı kapanışı olarak bildirilir.
-- 0.2.3: [HTTP bağlantı sınırı ve kuyruk sağlık yenilemesi](docs/resource-limits.md).
+- 0.2.3: [HTTP bağlantı sınırı ve kuyruk sağlık yenilemesi](docs/resource-limits.tr.md).
   `--max-connections 64` varsayılanı, başlık bekleyen bağlantıları da sınırlar.
   Kuyrukta sağlık bilgisi eskidiğinde yeni dispatch yenileme tamamlanana kadar bekler.
 - 0.2.5: bağlam aşımı artık genel `Upstream rejected request` değil, OpenAI uyumlu
@@ -180,10 +189,10 @@ etkilenir ve kıyaslama sonucu olarak kullanılmamalıdır.
   Bu tür istemci kaynaklı retler düğüm arızası sayılmaz; `/mesh/status` içinde `rejected`,
   `context_windows` ve `rejections` sayaçları görünür. SSE içindeki hata olayı istemciye iletilir.
   Ayrıntı: [CHANGELOG.md](CHANGELOG.md).
-- 0.2.4: [mutlak istemci yükleme sınırları](docs/upload-limits.md). Başlık için
+- 0.2.4: [mutlak istemci yükleme sınırları](docs/upload-limits.tr.md). Başlık için
   `--header-timeout 10`, gövde için `--body-timeout 30`; azar azar veri göndermek
   süreyi uzatmaz. Gövde süresi dolarsa model çağrılmadan 408 döner.
-- [Gerçek kullanım doğrulaması](docs/workload-validation.md): kod üretimi,
+- [Gerçek kullanım doğrulaması](docs/workload-validation.tr.md): kod üretimi,
   145–705 token belge girdileri, bağlam aşımı sonrası toparlanma ve dört eşzamanlı
   bağımsız sohbet sınandı. Dar işlevsel testlerdir; genel model kalite puanı değildir.
 
@@ -193,21 +202,21 @@ Otomatik ayarlama, CPUID özellik tespiti, NPU kullanımı, sohbet geçidinde sp
 KV-cache aktarımı ve katman bölüştürme henüz uygulanmadı.
 Yerel n-gram speculative decoding için ayrı bir motor fizibilite deneyi tamamlandı;
 bu özellik çalışan geçitte açık değildir ve ağ üzerinden taslak model desteği değildir.
-Kanıt ve sonraki adaptör sınırı: [Speculative decoding fizibilitesi](docs/speculative-feasibility.md).
+Kanıt ve sonraki adaptör sınırı: [Speculative decoding fizibilitesi](docs/speculative-feasibility.tr.md).
 Gerçek hedef model üzerinde greedy token bloğu doğrulama ve KV geri alma çekirdeği
-ayrı bir C++ deneyinde çalışıyor: [Native adaptör ve 30 senaryolu test](native/README.md).
-Bu çekirdek artık ayrı bir [deneysel loopback oturum API'sine](docs/verifier-protocol.md)
+ayrı bir C++ deneyinde çalışıyor: [Native adaptör ve 30 senaryolu test](native/README.tr.md).
+Bu çekirdek artık ayrı bir [deneysel loopback oturum API'sine](docs/verifier-protocol.tr.md)
 bağlıdır; çalışan sohbet geçidine entegre edilmedi. Ayrı Q2_K ağırlıklarıyla
-[bağımsız taslak deneyi](docs/independent-draft.md) üç istemde hedef çıktısını
+[bağımsız taslak deneyi](docs/independent-draft.tr.md) üç istemde hedef çıktısını
 birebir üretti. RAM sınırı nedeniyle modeller sırayla yüklendi; hızlanma yoktur.
-6 Aralık'ta [taslak KV güncellemesi](docs/draft-kv-sync.md) eklendi. İki modelin
+6 Aralık'ta [taslak KV güncellemesi](docs/draft-kv-sync.tr.md) eklendi. İki modelin
 bellekte kaldığı koşuda çıktı eşleşti; bağlam hazırlığı 274 yerine 36 token işledi.
 Toplam çıkarım henüz yalnızca hedef modelden hızlı değildir.
-[Uyarlamalı blok politikası](docs/adaptive-blocks.md) isteğe bağlı eklendi;
+[Uyarlamalı blok politikası](docs/adaptive-blocks.tr.md) isteğe bağlı eklendi;
 gerçek ABBA karşılaştırmasında 12 vaka/192 token referansla eşleşti. Bu kısa
 örneklemde sabit politikaya göre toplam süre %8,6 azaldı; normal hedef üretimi
 hâlâ daha hızlıdır. Sabit politika varsayılan kalır.
-Lemonade'in kendi motorundaki [n-gram sohbet deneyi](docs/lemonade-ngram.md)
+Lemonade'in kendi motorundaki [n-gram sohbet deneyi](docs/lemonade-ngram.tr.md)
 24 gerçek yanıtla tamamlandı: tekrarlı istemde %3,9 süre azalması, normal
 açıklamada %12,5 artış gözlendi. Genel hızlanma yok; n-gram otomatik açılmaz.
 
@@ -380,7 +389,7 @@ Lemonade yapılandırması ve başlatma betiği bu yolları kullanır.
 
 1. Tamamlandı: gerçek Lemonade kurulumu ve küçük modelle JSON/SSE uçtan uca doğrulama.
 2. RAM eşiği, sınırlı FIFO kuyruğu ve Lemonade model hazırlığı kontrolü tamamlandı.
-   [0.2.1 çekirdek sağlamlaştırması ve kalan sınırlar](docs/core-hardening.md).
+   [0.2.1 çekirdek sağlamlaştırması ve kalan sınırlar](docs/core-hardening.tr.md).
    Model başına bellek bütçesi sonraki işlerdir.
 3. İlk sıralı ölçüm tamamlandı: ilk metin süresi, etkin token/s, bellek görüntüsü ve hatalar.
    Sonraki adım: geçit gecikmesinin kaynağını incelemek ve daha geniş ölçüm yapmak.

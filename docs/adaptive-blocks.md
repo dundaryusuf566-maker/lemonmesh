@@ -1,96 +1,105 @@
-# Kabul oranına göre taslak blok uzunluğu
+# Draft block length adapted to the acceptance rate
 
-`draft-experiment --block-policy adaptive`, her oturum için ayrı bir denetleyici
-oluşturur. Başlangıç uzunluğu `--block-size` (varsayılan 4), sınırlar 1..8'dir.
-Varsayılan politika `fixed` olarak korundu; deneysel politika sohbet geçidine
-otomatik olarak eklenmedi.
+> Türkçe: [adaptive-blocks.tr.md](adaptive-blocks.tr.md)
 
-Kurallar yalnızca başarılı ve doğrulanmış hedef yanıtından sonra uygulanır:
+`draft-experiment --block-policy adaptive` creates a separate controller per session. The starting length
+is `--block-size` (default 4), bounded to 1..8. The default policy stays `fixed`, and the experimental
+policy was not added to the chat gateway automatically.
 
-- Kabul / öneri %50'nin altındaysa uzunluk yarıya iner (aşağı yuvarlama, en az 1).
-- Art arda iki blokta kabul en az %75 ise uzunluk bir artar (en fazla 8).
-- Aradaki oranlarda uzunluk korunur, büyüme serisi sıfırlanır.
-- EOS veya çıktı bütçesiyle biten blok denetleyiciyi güncellemez.
-- Üretim isteği her zaman kalan çıktı bütçesiyle sınırlanır.
+The rules apply only after a successful, verified target response:
 
-Bonus/düzeltme token'ı kabul sayılmaz. Oran gerçek önerilen token sayısından
-hesaplanır. Her blok raporu `requested_block_size`, `next_block_size` ve
-`policy_decision` alanlarını içerir. Hedefin doğrulama ve KV geri alma mantığı
-değişmez. Politika basit bir kabul sezgisidir; süre/maliyet optimumu değildir.
+- If accepted / proposed is below 50 %, the length is halved (rounded down, at least 1).
+- If acceptance is at least 75 % on two consecutive blocks, the length grows by one (at most 8).
+- For rates in between, the length is kept and the growth streak is reset.
+- A block that ends on EOS or on the output budget does not update the controller.
+- A generation request is always capped by the remaining output budget.
 
-## Çalıştırma
+Bonus and correction tokens do not count as accepted, and the rate is computed from the tokens actually
+proposed. Every block report includes `requested_block_size`, `next_block_size` and `policy_decision`.
+The target's verification and KV rollback logic is unchanged. The policy is a simple acceptance
+heuristic, not a time or cost optimum.
+
+## Running it
 
 ```powershell
 $target = (Get-ChildItem "$env:LEMONMESH_DATA_ROOT\models" -Recurse -Filter 'Qwen3-0.6B-Q4_0.gguf').FullName
 python -m lemonmesh draft-experiment --target-model $target --draft-model "$env:LEMONMESH_DATA_ROOT\models\draft\Qwen3-0.6B-Q2_K.gguf" --block-policy adaptive --tokens 16 --output artifacts/my-adaptive.json
 ```
 
-ABBA karşılaştırması (fixed, adaptive, adaptive, fixed):
+ABBA comparison (fixed, adaptive, adaptive, fixed):
 
 ```powershell
 python scripts/compare-block-policies.py --target-model $target --draft-model "$env:LEMONMESH_DATA_ROOT\models\draft\Qwen3-0.6B-Q2_K.gguf" --tokens 16 --output artifacts/my-policy-comparison.json
 ```
 
-Betik her koşunun hedef referansına eşit olmasını ve koşular arasındaki nihai
-token dizilerinin de aynı kalmasını kontrol eder. Her koşu ayrı raporlanır;
-tamamlanmayan karşılaştırma başarı olarak özetlenmez. Özet toplam blok/aday/kabul,
-toplam süre ve vaka sürelerinin medyanını verir. Kısa koşular geniş bir hızlanma
-iddiası için yeterli değildir. Dış servisler başlatılmaz veya durdurulmaz.
+The script checks that every run equals its target reference, and that the final token sequences stay
+identical across runs.
 
-`--serial-models` tek modeli bellekte tutan doğruluk deneyi için kullanılabilir;
-bu moddaki süreler model yükleme maliyetini içerir. CLI otomatik model indirmez.
+- **Reporting:** each run is reported separately, and an incomplete comparison is never summarised as a
+  success. The summary gives total blocks, candidates and acceptances, total time and the median per-case
+  time.
+- **Scope:** short runs are not enough for a broad speed-up claim. No external services are started or
+  stopped.
 
-## 6 Aralık 2026 doğrulama durumu
+`--serial-models` can be used for a correctness experiment that keeps a single model in memory; its times
+then include model loading. The CLI never downloads a model.
 
-59 Python testi geçti. Yedi yeni test; sabit mod, kalan bütçe, alt/üst sınırlar,
-büyüme için iki başarılı blok şartı, terminal blok, geçersiz gözlem ve farklı
-kabul örüntülerinde nihai çıktının korunmasını kapsar. Bunlar fake backend
-testleridir, gerçek model ölçümü değildir.
+## Verification status, December 6, 2026
 
-İlk denemelerde Lemonade servisi kapalıydı. Gerçek resident karşılaştırma başlangıcı
-1 GiB boş RAM korumasında durdu. Sonraki tek-model denemesi de boş RAM'in
-dalgalanması nedeniyle ilk worker yüklenmeden aynı korumaya takıldı. İki rapor
-da `completed: false`: `artifacts/block-policy-2026-12-06-0-fixed.json` ve
-`artifacts/adaptive-serial-2026-12-06.json`. Bu başarısız başlangıçlar başarı
-olarak sayılmaz. RAM koruması değiştirilmedi.
+59 Python tests passed. Seven new tests cover:
 
-Her worker başlangıcı en az 1 GiB boş RAM ister; resident koşuda ikinci model
-başlatılırken de bu koşul sağlanmalıdır.
+- fixed mode;
+- the remaining budget, and the lower and upper bounds;
+- the two-successful-blocks condition for growth;
+- terminal blocks and invalid observations;
+- preservation of the final output under different acceptance patterns.
 
-## Tamamlanan gerçek ABBA karşılaştırması
+These are fake-backend tests, not real-model measurements.
 
-Kullanıcı kullanılmayan uygulamaları kapattıktan sonra boş RAM 2.900.062.208 byte
-(yaklaşık 2,7 GiB) oldu. Q4_0 hedef ve Q2_K taslak aynı anda bellekte tutuldu;
-artımlı KV güncellemesi açık, başlangıç blok uzunluğu 4, çıktı bütçesi 16 idi.
-Sıra fixed/adaptive/adaptive/fixed; her koşuda İngilizce, Python ve Türkçe istemler
-kullanıldı. Dış Lemonade servisi başlatılmadı; deney kendi worker'larını kapattı.
+In the first attempts the Lemonade service was off. The first real resident comparison stopped at the
+1 GiB free-RAM guard. A later single-model attempt hit the same guard before loading its first worker,
+because free RAM fluctuated. Both reports say `completed: false`:
+`artifacts/block-policy-2026-12-06-0-fixed.json` and `artifacts/adaptive-serial-2026-12-06.json`. These
+failed starts are not counted as successes, and the RAM guard was not changed.
 
-12 vakadaki toplam 192 çıktı token'ı hem kendi hedef referansıyla hem de aynı
-istemin diğer koşulardaki çıktısıyla birebir eşleşti. Her politika altı vaka ve
-96 çıktı token'ı üretti. Sonuçlar:
+Each worker start needs at least 1 GiB of free RAM, and the condition must also hold when the second
+model starts in a resident run.
 
-| Ölçüm | Sabit | Uyarlamalı |
+## The completed real ABBA comparison
+
+After the user closed unused applications, free RAM was 2,900,062,208 bytes (about 2.7 GiB). Setup:
+
+- the Q4_0 target and the Q2_K draft were resident at the same time;
+- incremental KV update on, starting block length 4, output budget 16;
+- order fixed / adaptive / adaptive / fixed, with English, Python and Turkish prompts in each run;
+- no external Lemonade service was started, and the experiment shut down its own workers.
+
+All 192 output tokens across the 12 cases matched both their own target reference and the output of the
+same prompt in the other runs. Each policy produced six cases and 96 output tokens.
+
+| Measure | Fixed | Adaptive |
 | --- | --- | --- |
-| Doğrulanan blok | 40 | 52 |
-| Önerilen taslak token | 144 | 104 |
-| Kabul edilen taslak token | 60 | 46 |
-| Kabul oranı | %41,7 | %44,2 |
-| Toplam taslaklı süre | 4,150 s | 3,791 s |
-| Vaka süresi medyanı | 0,743 s | 0,653 s |
+| Blocks verified | 40 | 52 |
+| Draft tokens proposed | 144 | 104 |
+| Draft tokens accepted | 60 | 46 |
+| Acceptance rate | 41.7 % | 44.2 % |
+| Total time with draft | 4.150 s | 3.791 s |
+| Median time per case | 0.743 s | 0.653 s |
 
-Aday sayısı %27,8 azaldı; doğrulama turu %30 arttı. Toplam sürede gözlenen azalma
-%8,6'dır. Bu, sabit speculative politikayla karşılaştırmadır; yalnızca hedef
-modelden hızlı olunduğu anlamına gelmez. Bütün vakalarda normal hedef üretimi
-taslaklı akıştan hızlı kaldı.
+Candidates dropped by 27.8 % and verification rounds rose by 30 %. Total time fell by 8.6 %. That is a
+comparison against the fixed speculative policy; it does not mean faster than the target alone. In every
+case, normal target generation remained faster than the draft path.
 
-Etki isteme bağlıydı: Python vakasının ortalaması sabitte yaklaşık 0,531 s,
-uyarlamalıda 0,565 s oldu. İki tekrar/politika, üç kısa istem ve yerel HTTP;
-istatistiksel güven aralığı veya genel hızlanma iddiası yoktur. Başlangıç/model
-yükleme toplam süreye dahil değildir; deney raporu `speed_benchmark: false`
-işaretini korur. Sabit politika varsayılan kalır.
+The effect depended on the prompt: the Python case averaged about 0.531 s with fixed and 0.565 s with
+adaptive.
 
-Ham rapor: `artifacts/block-policy-abba-ready-2026-12-06.json` (completed=true).
-Dört koşunun ayrı raporları aynı adın `-0-fixed`, `-1-adaptive`, `-2-adaptive`,
-`-3-fixed` ekli dosyalarıdır. JSON raporlar depoda yayımlanır; sayısal özet burada
-tutulur. Sonraki değerlendirme daha uzun/farklı istemler ve kabul oranının yanı
-sıra taslak üretim/doğrulama maliyetini kullanan bir karar kuralıdır.
+- **Sample:** two repetitions per policy, three short prompts and local HTTP; no confidence interval and
+  no general speed-up claim.
+- **Excluded time:** start-up and model loading are excluded from the total, and the report keeps its
+  `speed_benchmark: false` flag.
+- **Default:** the fixed policy remains the default.
+
+Raw report: `artifacts/block-policy-abba-ready-2026-12-06.json` (completed=true). The four individual runs
+are in the files with the same name plus `-0-fixed`, `-1-adaptive`, `-2-adaptive` and `-3-fixed`. The
+next step would be longer and more varied prompts, and a decision rule that uses draft generation and
+verification cost as well as the acceptance rate.
