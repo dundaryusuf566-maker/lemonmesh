@@ -1,0 +1,522 @@
+{
+  "started_utc": "2026-12-06T19:33:11.524819+00:00",
+  "model": "Qwen3-0.6B-GGUF",
+  "scope": "one PC, two Lemonade processes (CPU and Vulkan GPU); small sample, not a general benchmark",
+  "nodes": {
+    "local-cpu": {
+      "base_url": "http://127.0.0.1:13305/v1",
+      "health_mode": "lemonade",
+      "models": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "loaded": {
+        "Qwen3-0.6B-GGUF": {
+          "ctx_size": 1024,
+          "parallel": 1,
+          "device": "cpu"
+        }
+      },
+      "available": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "version": "2026.50.5"
+    },
+    "local-gpu": {
+      "base_url": "http://127.0.0.1:13306/v1",
+      "health_mode": "lemonade",
+      "models": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "loaded": {
+        "Qwen3-0.6B-GGUF": {
+          "ctx_size": 4096,
+          "parallel": 2,
+          "device": "gpu"
+        }
+      },
+      "available": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "version": "2026.50.5"
+    }
+  },
+  "hardware_before": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 16388005888,
+      "available_bytes": 4949057536
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 1022668115968,
+        "free_bytes": 117371478016
+      }
+    ]
+  },
+  "settings": {
+    "cpu_url": "http://127.0.0.1:13305/v1",
+    "gpu_url": "http://127.0.0.1:13306/v1",
+    "model": "Qwen3-0.6B-GGUF",
+    "requests": 12,
+    "max_tokens": 96,
+    "output": "artifacts\\mesh-2026-12-06.json"
+  },
+  "bursts": [
+    {
+      "config": "cpu_only",
+      "order": 0,
+      "requests": 12,
+      "successes": 2,
+      "wall_seconds": 2.57679900014773,
+      "completion_tokens": 137,
+      "aggregate_tokens_per_second": 53.16673904023778,
+      "median_first_text_seconds": 1.0176229999633506,
+      "median_total_seconds": 2.055252149933949,
+      "per_node": {
+        "local-cpu": 2
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": true,
+          "first_text_seconds": 0.32847469998523593,
+          "total_seconds": 1.6774060998577625,
+          "completion_tokens": 88,
+          "effective_tokens_per_second": 52.4619530163042,
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 29,
+            "total_tokens": 117,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "f9f942992ebe17793fbd6d038bd883f52da979f73ac982507b9ea1a963cf3550"
+        },
+        {
+          "index": 1,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "first_text_seconds": 1.7067712999414653,
+          "total_seconds": 2.4330982000101358,
+          "completion_tokens": 49,
+          "effective_tokens_per_second": 20.138932329075693,
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 28,
+            "total_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "aca77c313a22b9e765c57e8e47fc87e1d148cc05b7aa2c32db7605cadcb6b390"
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        }
+      ]
+    },
+    {
+      "config": "mesh",
+      "order": 1,
+      "requests": 12,
+      "successes": 5,
+      "wall_seconds": 3.38951599993743,
+      "completion_tokens": 338,
+      "aggregate_tokens_per_second": 99.71925195403693,
+      "median_first_text_seconds": 0.38966219988651574,
+      "median_total_seconds": 2.3392378999851644,
+      "per_node": {
+        "local-gpu": 3,
+        "local-cpu": 2
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": true,
+          "first_text_seconds": 0.27973959990777075,
+          "total_seconds": 3.1039134000893682,
+          "completion_tokens": 96,
+          "effective_tokens_per_second": 30.928697945385963,
+          "usage": {
+            "completion_tokens": 96,
+            "prompt_tokens": 29,
+            "total_tokens": 125,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "length",
+          "node": "local-gpu",
+          "answer_sha256": "053bd047cc82f0f364111f0e4d979a4ac5dd6743c46cddb331c2e02615cfc976"
+        },
+        {
+          "index": 1,
+          "ok": true,
+          "first_text_seconds": 0.38966219988651574,
+          "total_seconds": 1.50004079984501,
+          "completion_tokens": 71,
+          "effective_tokens_per_second": 47.33204590657534,
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 29,
+            "total_tokens": 100,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "first_text_seconds": 1.4442966000642627,
+          "total_seconds": 2.3392378999851644,
+          "completion_tokens": 56,
+          "effective_tokens_per_second": 23.939420612309316,
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 28,
+            "total_tokens": 84,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "a46cf4b5108cf6d72dc3769baac64c08b15b5ed4bdfeb8f975aaa375bd392990"
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "first_text_seconds": 0.33617180003784597,
+          "total_seconds": 1.7446829001419246,
+          "completion_tokens": 49,
+          "effective_tokens_per_second": 28.08533286823296,
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 28,
+            "total_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-gpu",
+          "answer_sha256": "aca77c313a22b9e765c57e8e47fc87e1d148cc05b7aa2c32db7605cadcb6b390"
+        },
+        {
+          "index": 4,
+          "ok": true,
+          "first_text_seconds": 2.877872599987313,
+          "total_seconds": 3.169927899958566,
+          "completion_tokens": 66,
+          "effective_tokens_per_second": 20.820662829858904,
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 28,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-gpu",
+          "answer_sha256": "4b54c20dd806f9f0a24c72dec1f62610815a16679e4378c6977a58b39114c4be"
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        }
+      ]
+    },
+    {
+      "config": "mesh",
+      "order": 2,
+      "requests": 12,
+      "successes": 0,
+      "wall_seconds": 0.9737627001013607,
+      "completion_tokens": 0,
+      "aggregate_tokens_per_second": 0.0,
+      "median_first_text_seconds": null,
+      "median_total_seconds": null,
+      "per_node": {},
+      "rows": [
+        {
+          "index": 0,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 1,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        }
+      ]
+    },
+    {
+      "config": "cpu_only",
+      "order": 3,
+      "requests": 12,
+      "successes": 2,
+      "wall_seconds": 2.5813529000151902,
+      "completion_tokens": 137,
+      "aggregate_tokens_per_second": 53.072944810914386,
+      "median_first_text_seconds": 1.0298238500254229,
+      "median_total_seconds": 2.0668874999973923,
+      "per_node": {
+        "local-cpu": 2
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": true,
+          "first_text_seconds": 0.401482000015676,
+          "total_seconds": 1.7410154999233782,
+          "completion_tokens": 88,
+          "effective_tokens_per_second": 50.545213413592734,
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 29,
+            "total_tokens": 117,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "f9f942992ebe17793fbd6d038bd883f52da979f73ac982507b9ea1a963cf3550"
+        },
+        {
+          "index": 1,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "first_text_seconds": 1.6581657000351697,
+          "total_seconds": 2.3927595000714064,
+          "completion_tokens": 49,
+          "effective_tokens_per_second": 20.47844758260816,
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 28,
+            "total_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 27
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "aca77c313a22b9e765c57e8e47fc87e1d148cc05b7aa2c32db7605cadcb6b390"
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        }
+      ]
+    }
+  ],
+  "checks": [],
+  "gpu_recipe_options": {
+    "ctx_size": 4096,
+    "llamacpp_args": "--parallel 2",
+    "llamacpp_backend": "vulkan"
+  },
+  "error": "TypeError: '<' not supported between instances of 'NoneType' and 'float'",
+  "gpu_restored": true,
+  "hardware_after": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 16388005888,
+      "available_bytes": 4797001728
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 1022668115968,
+        "free_bytes": 117136613376
+      }
+    ]
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "completed": true,
+  "restored": true,
+  "original": {
+    "backend_alive": true,
+    "backend_health": "ready",
+    "backend_url": "http://127.0.0.1:8001/v1",
+    "checkpoint": "unsloth/Qwen3-0.6B-GGUF:Q4_0",
+    "device": "cpu",
+    "is_busy": false,
+    "is_streaming": false,
+    "last_use": 4101640,
+    "launch_command": [
+      "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+      "-m",
+      "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+      "--ctx-size",
+      "1024",
+      "--port",
+      "8001",
+      "--jinja",
+      "--metrics",
+      "--parallel",
+      "1"
+    ],
+    "loaded": true,
+    "max_context_window": 40960,
+    "model_name": "Qwen3-0.6B-GGUF",
+    "pid": 16412,
+    "pinned": false,
+    "recipe": "llamacpp",
+    "recipe_options": {
+      "ctx_size": 1024,
+      "llamacpp_args": "--parallel 1",
+      "llamacpp_backend": "cpu"
+    },
+    "residency_class": "standard",
+    "slot_pool": "standard/llm",
+    "status": "ready",
+    "type": "llm",
+    "watchdog_reset": false
+  },
+  "lemonade_version": "2026.50.5",
+  "samples": [
+    {
+      "run": 0,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.4916070999997828,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 0,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.0826801000002888,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 0,
+      "mode": "none",
+      "workload": "code",
+      "seconds": 1.319026600000143,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.2424495000004754,
+      "counters": {
+        "drafted": 48.0,
+        "accepted": 3.0,
+        "steps": 6.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "workload": "code",
+      "seconds": 1.3532906000000366,
+      "counters": {
+        "drafted": 45.0,
+        "accepted": 12.0,
+        "steps": 6.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.4112754999996469,
+      "counters": {
+        "drafted": 8.0,
+        "accepted": 8.0,
+        "steps": 1.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "workload": "code",
+      "seconds": 1.288307600000735,
+      "counters": {
+        "drafted": 45.0,
+        "accepted": 12.0,
+        "steps": 6.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.4026001000001997,
+      "counters": {
+        "drafted": 8.0,
+        "accepted": 8.0,
+        "steps": 1.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.2217964000001302,
+      "counters": {
+        "drafted": 48.0,
+        "accepted": 3.0,
+        "steps": 6.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.452553799999805,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.1012873000008767,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "workload": "code",
+      "seconds": 1.4049353000000337,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 4,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.0671007999999347,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 4,
+      "mode": "none",
+      "workload": "code",
+      "seconds": 1.2764866000006805,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 4,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.426325600000382,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 5,
+      "mode": "ngram-simple",
+      "workload": "code",
+      "seconds": 1.310302099999717,
+      "counters": {
+        "drafted": 45.0,
+        "accepted": 12.0,
+        "steps": 6.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 5,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.4298392999999123,
+      "counters": {
+        "drafted": 8.0,
+        "accepted": 8.0,
+        "steps": 1.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 5,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.2345370999992156,
+      "counters": {
+        "drafted": 48.0,
+        "accepted": 3.0,
+        "steps": 6.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 6,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.3632769000005283,
+      "counters": {
+        "drafted": 8.0,
+        "accepted": 8.0,
+        "steps": 1.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 6,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.2138009999998758,
+      "counters": {
+        "drafted": 48.0,
+        "accepted": 3.0,
+        "steps": 6.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 6,
+      "mode": "ngram-simple",
+      "workload": "code",
+      "seconds": 1.2983127999996213,
+      "counters": {
+        "drafted": 45.0,
+        "accepted": 12.0,
+        "steps": 6.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 7,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.1963919999998325,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "5d1a7220b6710e18329fea275d469ba3a50ff5fc4d5acdb69939fe0cc382bf94",
+      "response": {
+        "message": {
+          "content": "1. A computer processes requests in a queue to handle them in order.  \n2. The queue is maintained by the operating system to manage incoming requests.  \n3. The queue ensures that requests are processed in the correct sequence.  \n4. The queue is managed by the operating system to prioritize and manage requests.  \n5. The queue is a key component in efficient request handling and resource allocation.",
+          "role": "assistant"
+        },
+        "finish_reason": "stop",
+        "tokens": 81
+      }
+    },
+    {
+      "run": 7,
+      "mode": "none",
+      "workload": "code",
+      "seconds": 1.3013855999997759,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "da091dc16f2bdd848e9ef67ee001fb49bfbedea71d4ca641aeb42d34a3d34548",
+      "response": {
+        "message": {
+          "content": "Here's the Python code for a function that returns the first `n` Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        a, b = 0, 1\n        for _ in range(n - 2):\n            a, b = b, a + b",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    },
+    {
+      "run": 7,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.4759350000003906,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "steps": 0.0
+      },
+      "response_hash": "39e2d56cfcb51c7325bd113f4c1760037e7983d22b680338c22f41b32055d6e4",
+      "response": {
+        "message": {
+          "content": "red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+          "role": "assistant"
+        },
+        "finish_reason": "length",
+        "tokens": 96
+      }
+    }
+  ],
+  "launches": [
+    {
+      "run": 0,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "none"
+      ]
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "none"
+      ]
+    },
+    {
+      "run": 4,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "none"
+      ]
+    },
+    {
+      "run": 5,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 6,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 7,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models/models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--ctx-size",
+        "1024",
+        "--port",
+        "8001",
+        "--jinja",
+        "--metrics",
+        "--parallel",
+        "1",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "--spec-type",
+        "none"
+      ]
+    }
+  ],
+  "method": {
+    "order": [
+      "none",
+      "ngram-simple",
+      "ngram-simple",
+      "none",
+      "none",
+      "ngram-simple",
+      "ngram-simple",
+      "none"
+    ],
+    "path": "LemonMesh chat API -> Lemonade -> managed llama.cpp",
+    "context": 1024,
+    "threads": 6,
+    "max_tokens": 96,
+    "temperature": 0,
+    "seed": 123,
+    "cache_prompt": false,
+    "warmup": "8 output tokens per reload, excluded",
+    "limits": "Local CPU; short workload set; cache/thermal effects remain; no latency guarantee",
+    "correctness": "Exact message, finish reason, completion token count; no token IDs from chat API"
+  },
+  "summary": {
+    "repetition": {
+      "seconds_medians": {
+        "none": 1.4642444000000978,
+        "ngram-simple": 1.4069377999999233
+      },
+      "observed_ratio": 1.0407314381632065,
+      "all_responses_identical": true,
+      "samples_per_mode": 4
+    },
+    "ordinary": {
+      "seconds_medians": {
+        "none": 1.0919837000005828,
+        "ngram-simple": 1.228166749999673
+      },
+      "observed_ratio": 0.8891168076328997,
+      "all_responses_identical": true,
+      "samples_per_mode": 4
+    },
+    "code": {
+      "seconds_medians": {
+        "none": 1.3102060999999594,
+        "ngram-simple": 1.3043074499996692
+      },
+      "observed_ratio": 1.0045224383256353,
+      "all_responses_identical": true,
+      "samples_per_mode": 4
+    }
+  }
+}

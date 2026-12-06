@@ -1,0 +1,2346 @@
+{
+  "completed": true,
+  "order": [
+    "fixed",
+    "adaptive",
+    "adaptive",
+    "fixed"
+  ],
+  "scope": "short local ABBA comparison; not a general speedup claim",
+  "runs": [
+    {
+      "policy": "fixed",
+      "path": "artifacts\\block-policy-abba-ready-2026-12-06-0-fixed.json",
+      "cases": [
+        {
+          "tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                1667,
+                264,
+                7177,
+                1849
+              ],
+              "emitted_tokens": [
+                1667,
+                264,
+                7177,
+                315
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 8,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.16854020000027958,
+              "verify_http_seconds": 0.0417739999998048
+            },
+            {
+              "draft_tokens": [
+                7388,
+                13,
+                576,
+                7177
+              ],
+              "emitted_tokens": [
+                279
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 12,
+              "draft_seconds": 0.051818099999763945,
+              "verify_http_seconds": 0.04050390000020343
+            },
+            {
+              "draft_tokens": [
+                1852,
+                943,
+                13,
+                576
+              ],
+              "emitted_tokens": [
+                1852,
+                1379
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.05304260000002614,
+              "verify_http_seconds": 0.04063140000016574
+            },
+            {
+              "draft_tokens": [
+                438,
+                279,
+                7177,
+                315
+              ],
+              "emitted_tokens": [
+                438,
+                279,
+                1372
+              ],
+              "accepted": 2,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.05161779999980354,
+              "verify_http_seconds": 0.03658529999984239
+            },
+            {
+              "draft_tokens": [
+                315,
+                7388,
+                13,
+                576
+              ],
+              "emitted_tokens": [
+                315,
+                7388,
+                13,
+                8886
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.05288669999981721,
+              "verify_http_seconds": 0.037960000000111904
+            },
+            {
+              "draft_tokens": [
+                882,
+                279
+              ],
+              "emitted_tokens": [
+                1681
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 22,
+              "draft_seconds": 0.03704120000020339,
+              "verify_http_seconds": 0.03282100000024002
+            },
+            {
+              "draft_tokens": [
+                374
+              ],
+              "emitted_tokens": [
+                702
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 23,
+              "draft_seconds": 0.020447800000056304,
+              "verify_http_seconds": 0.025993100000050617
+            }
+          ],
+          "proposed_tokens": 23,
+          "accepted_tokens": 9,
+          "prompt": "A computer handles a queue of requests by",
+          "reference_tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.27062449999993987,
+          "speculative_seconds": 0.7343211000002157,
+          "observed_ratio": 0.36853700649465254
+        },
+        {
+          "tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                421,
+                308,
+                621,
+                220,
+                15
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 5,
+              "full_reset_tokens": 5,
+              "draft_seconds": 0.07237760000043636,
+              "verify_http_seconds": 0.04273849999981394
+            },
+            {
+              "draft_tokens": [
+                476,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                510
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.054916099999900325,
+              "verify_http_seconds": 0.041612699999859615
+            },
+            {
+              "draft_tokens": [
+                260,
+                470,
+                220,
+                15
+              ],
+              "emitted_tokens": [
+                260,
+                470,
+                220,
+                15,
+                198
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.05112199999985023,
+              "verify_http_seconds": 0.03806459999987055
+            },
+            {
+              "draft_tokens": [
+                257,
+                421,
+                308,
+                621
+              ],
+              "emitted_tokens": [
+                257,
+                4409
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.052141199999823584,
+              "verify_http_seconds": 0.037690999999995256
+            },
+            {
+              "draft_tokens": [
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                308,
+                621,
+                220
+              ],
+              "accepted": 3,
+              "requested_block_size": 3,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.04191080000009606,
+              "verify_http_seconds": 0.024473999999827356
+            }
+          ],
+          "proposed_tokens": 19,
+          "accepted_tokens": 12,
+          "prompt": "def fibonacci(n):\n    ",
+          "reference_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.22066869999980554,
+          "speculative_seconds": 0.4891134000004058,
+          "observed_ratio": 0.4511606101971904
+        },
+        {
+          "tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                11,
+                362,
+                7222,
+                125494
+              ],
+              "emitted_tokens": [
+                129514
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 6,
+              "full_reset_tokens": 6,
+              "draft_seconds": 0.07035660000019561,
+              "verify_http_seconds": 0.037799599999743805
+            },
+            {
+              "draft_tokens": [
+                91604,
+                5208,
+                129514,
+                91604
+              ],
+              "emitted_tokens": [
+                4172
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 7,
+              "draft_seconds": 0.04943490000005113,
+              "verify_http_seconds": 0.037793199999669014
+            },
+            {
+              "draft_tokens": [
+                64,
+                11,
+                220,
+                17
+              ],
+              "emitted_tokens": [
+                64,
+                11,
+                128504
+              ],
+              "accepted": 2,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.05041240000036851,
+              "verify_http_seconds": 0.037906500000190135
+            },
+            {
+              "draft_tokens": [
+                43786,
+                258,
+                46555,
+                74
+              ],
+              "emitted_tokens": [
+                43786,
+                258,
+                46555,
+                74,
+                306
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.05226189999984854,
+              "verify_http_seconds": 0.04280739999967409
+            },
+            {
+              "draft_tokens": [
+                6591,
+                11,
+                128504,
+                43786
+              ],
+              "emitted_tokens": [
+                1536
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.0534072999998898,
+              "verify_http_seconds": 0.03752910000002885
+            },
+            {
+              "draft_tokens": [
+                6591,
+                129514,
+                4172,
+                64
+              ],
+              "emitted_tokens": [
+                482
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.05133560000012949,
+              "verify_http_seconds": 0.0402751999999964
+            },
+            {
+              "draft_tokens": [
+                128569,
+                128569,
+                11,
+                128504
+              ],
+              "emitted_tokens": [
+                128569,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.0527100999997856,
+              "verify_http_seconds": 0.04266199999983655
+            },
+            {
+              "draft_tokens": [
+                128504,
+                43786
+              ],
+              "emitted_tokens": [
+                128504,
+                43786
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.040937400000075286,
+              "verify_http_seconds": 0.022816100000000006
+            }
+          ],
+          "proposed_tokens": 30,
+          "accepted_tokens": 9,
+          "prompt": "Türkiye'nin başkenti",
+          "reference_tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.21398520000002463,
+          "speculative_seconds": 0.7525133999997706,
+          "observed_ratio": 0.28436065058786975
+        }
+      ]
+    },
+    {
+      "policy": "adaptive",
+      "path": "artifacts\\block-policy-abba-ready-2026-12-06-1-adaptive.json",
+      "cases": [
+        {
+          "tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                1667,
+                264,
+                7177,
+                1849
+              ],
+              "emitted_tokens": [
+                1667,
+                264,
+                7177,
+                315
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 8,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.14084479999974064,
+              "verify_http_seconds": 0.039515799999662704
+            },
+            {
+              "draft_tokens": [
+                7388,
+                13,
+                576,
+                7177
+              ],
+              "emitted_tokens": [
+                279
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 12,
+              "draft_seconds": 0.05077639999990424,
+              "verify_http_seconds": 0.0395462999999836
+            },
+            {
+              "draft_tokens": [
+                1852,
+                943
+              ],
+              "emitted_tokens": [
+                1852,
+                1379
+              ],
+              "accepted": 1,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "hold",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.030887200000051962,
+              "verify_http_seconds": 0.03133399999978792
+            },
+            {
+              "draft_tokens": [
+                438,
+                279
+              ],
+              "emitted_tokens": [
+                438,
+                279,
+                1372
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.03148579999970025,
+              "verify_http_seconds": 0.030475600000045233
+            },
+            {
+              "draft_tokens": [
+                315,
+                7388
+              ],
+              "emitted_tokens": [
+                315,
+                7388,
+                13
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 3,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.036400200000116456,
+              "verify_http_seconds": 0.03163240000003498
+            },
+            {
+              "draft_tokens": [
+                576,
+                7177,
+                374
+              ],
+              "emitted_tokens": [
+                8886
+              ],
+              "accepted": 0,
+              "requested_block_size": 3,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 21,
+              "draft_seconds": 0.04388569999991887,
+              "verify_http_seconds": 0.03773619999992661
+            },
+            {
+              "draft_tokens": [
+                882
+              ],
+              "emitted_tokens": [
+                1681
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 22,
+              "draft_seconds": 0.022193199999946955,
+              "verify_http_seconds": 0.030859800000143878
+            },
+            {
+              "draft_tokens": [
+                374
+              ],
+              "emitted_tokens": [
+                702
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 23,
+              "draft_seconds": 0.023388399999930698,
+              "verify_http_seconds": 0.025994900000114285
+            }
+          ],
+          "proposed_tokens": 19,
+          "accepted_tokens": 8,
+          "prompt": "A computer handles a queue of requests by",
+          "reference_tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.23425769999994372,
+          "speculative_seconds": 0.6774930000001405,
+          "observed_ratio": 0.345771395423857
+        },
+        {
+          "tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                421,
+                308,
+                621,
+                220,
+                15
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 5,
+              "full_reset_tokens": 5,
+              "draft_seconds": 0.07151149999981499,
+              "verify_http_seconds": 0.04462049999983719
+            },
+            {
+              "draft_tokens": [
+                476,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                510
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.05373660000032032,
+              "verify_http_seconds": 0.04231690000005983
+            },
+            {
+              "draft_tokens": [
+                260,
+                470
+              ],
+              "emitted_tokens": [
+                260,
+                470,
+                220
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.03348230000028707,
+              "verify_http_seconds": 0.03209049999986746
+            },
+            {
+              "draft_tokens": [
+                15,
+                198
+              ],
+              "emitted_tokens": [
+                15,
+                198,
+                257
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 3,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 14,
+              "draft_seconds": 0.033514000000195665,
+              "verify_http_seconds": 0.03908119999960036
+            },
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621
+              ],
+              "emitted_tokens": [
+                4409
+              ],
+              "accepted": 0,
+              "requested_block_size": 3,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.059032899999692745,
+              "verify_http_seconds": 0.04627680000021428
+            },
+            {
+              "draft_tokens": [
+                308
+              ],
+              "emitted_tokens": [
+                308,
+                621
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.03140419999999722,
+              "verify_http_seconds": 0.03884410000000571
+            },
+            {
+              "draft_tokens": [
+                220
+              ],
+              "emitted_tokens": [
+                220
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.03022380000038538,
+              "verify_http_seconds": 0.015628300000116724
+            }
+          ],
+          "proposed_tokens": 17,
+          "accepted_tokens": 10,
+          "prompt": "def fibonacci(n):\n    ",
+          "reference_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.2436913999999888,
+          "speculative_seconds": 0.602503600000091,
+          "observed_ratio": 0.4044646372236647
+        },
+        {
+          "tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                11,
+                362,
+                7222,
+                125494
+              ],
+              "emitted_tokens": [
+                129514
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 6,
+              "full_reset_tokens": 6,
+              "draft_seconds": 0.07287189999988186,
+              "verify_http_seconds": 0.03821079999988797
+            },
+            {
+              "draft_tokens": [
+                91604,
+                5208
+              ],
+              "emitted_tokens": [
+                4172
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 7,
+              "draft_seconds": 0.031287799999972776,
+              "verify_http_seconds": 0.030149100000016915
+            },
+            {
+              "draft_tokens": [
+                64
+              ],
+              "emitted_tokens": [
+                64,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.02173499999980777,
+              "verify_http_seconds": 0.026825999999800842
+            },
+            {
+              "draft_tokens": [
+                220
+              ],
+              "emitted_tokens": [
+                128504
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.0215477000001556,
+              "verify_http_seconds": 0.026144899999962945
+            },
+            {
+              "draft_tokens": [
+                43786
+              ],
+              "emitted_tokens": [
+                43786,
+                258
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.020680600000105187,
+              "verify_http_seconds": 0.028850600000168924
+            },
+            {
+              "draft_tokens": [
+                46555
+              ],
+              "emitted_tokens": [
+                46555,
+                74
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 2,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.021510500000204047,
+              "verify_http_seconds": 0.026674199999888515
+            },
+            {
+              "draft_tokens": [
+                22396,
+                129514
+              ],
+              "emitted_tokens": [
+                306
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.03136499999982334,
+              "verify_http_seconds": 0.032616500000131055
+            },
+            {
+              "draft_tokens": [
+                6591
+              ],
+              "emitted_tokens": [
+                1536
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.021112899999934598,
+              "verify_http_seconds": 0.026417500000206928
+            },
+            {
+              "draft_tokens": [
+                6591
+              ],
+              "emitted_tokens": [
+                482
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.021316400000159774,
+              "verify_http_seconds": 0.025994099999934406
+            },
+            {
+              "draft_tokens": [
+                128569
+              ],
+              "emitted_tokens": [
+                128569,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.021197099999881175,
+              "verify_http_seconds": 0.026100799999767332
+            },
+            {
+              "draft_tokens": [
+                128504
+              ],
+              "emitted_tokens": [
+                128504,
+                43786
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.021494699999948352,
+              "verify_http_seconds": 0.027081300000190822
+            }
+          ],
+          "proposed_tokens": 16,
+          "accepted_tokens": 5,
+          "prompt": "Türkiye'nin başkenti",
+          "reference_tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.22190290000025925,
+          "speculative_seconds": 0.6544583999998395,
+          "observed_ratio": 0.33906341487910263
+        }
+      ]
+    },
+    {
+      "policy": "adaptive",
+      "path": "artifacts\\block-policy-abba-ready-2026-12-06-2-adaptive.json",
+      "cases": [
+        {
+          "tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                1667,
+                264,
+                7177,
+                1849
+              ],
+              "emitted_tokens": [
+                1667,
+                264,
+                7177,
+                315
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 8,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.14157459999978528,
+              "verify_http_seconds": 0.03974319999997533
+            },
+            {
+              "draft_tokens": [
+                7388,
+                13,
+                576,
+                7177
+              ],
+              "emitted_tokens": [
+                279
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 12,
+              "draft_seconds": 0.0509807000003093,
+              "verify_http_seconds": 0.03963070000008884
+            },
+            {
+              "draft_tokens": [
+                1852,
+                943
+              ],
+              "emitted_tokens": [
+                1852,
+                1379
+              ],
+              "accepted": 1,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "hold",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.030489199999919947,
+              "verify_http_seconds": 0.032725399999890215
+            },
+            {
+              "draft_tokens": [
+                438,
+                279
+              ],
+              "emitted_tokens": [
+                438,
+                279,
+                1372
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.036676600000191684,
+              "verify_http_seconds": 0.03141770000001998
+            },
+            {
+              "draft_tokens": [
+                315,
+                7388
+              ],
+              "emitted_tokens": [
+                315,
+                7388,
+                13
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 3,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.03275709999979881,
+              "verify_http_seconds": 0.030770900000334223
+            },
+            {
+              "draft_tokens": [
+                576,
+                7177,
+                374
+              ],
+              "emitted_tokens": [
+                8886
+              ],
+              "accepted": 0,
+              "requested_block_size": 3,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 21,
+              "draft_seconds": 0.04469840000001568,
+              "verify_http_seconds": 0.03605629999992743
+            },
+            {
+              "draft_tokens": [
+                882
+              ],
+              "emitted_tokens": [
+                1681
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 22,
+              "draft_seconds": 0.020804599999792117,
+              "verify_http_seconds": 0.025663800000074843
+            },
+            {
+              "draft_tokens": [
+                374
+              ],
+              "emitted_tokens": [
+                702
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 23,
+              "draft_seconds": 0.02089239999986603,
+              "verify_http_seconds": 0.02695259999973132
+            }
+          ],
+          "proposed_tokens": 19,
+          "accepted_tokens": 8,
+          "prompt": "A computer handles a queue of requests by",
+          "reference_tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.25162779999982376,
+          "speculative_seconds": 0.6763851000000614,
+          "observed_ratio": 0.3720185438736024
+        },
+        {
+          "tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                421,
+                308,
+                621,
+                220,
+                15
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 5,
+              "full_reset_tokens": 5,
+              "draft_seconds": 0.07038510000029419,
+              "verify_http_seconds": 0.03961040000012872
+            },
+            {
+              "draft_tokens": [
+                476,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                510
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.05229379999991579,
+              "verify_http_seconds": 0.037248900000122376
+            },
+            {
+              "draft_tokens": [
+                260,
+                470
+              ],
+              "emitted_tokens": [
+                260,
+                470,
+                220
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 2,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.03235039999981382,
+              "verify_http_seconds": 0.03303870000036113
+            },
+            {
+              "draft_tokens": [
+                15,
+                198
+              ],
+              "emitted_tokens": [
+                15,
+                198,
+                257
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 3,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 14,
+              "draft_seconds": 0.03522579999980735,
+              "verify_http_seconds": 0.03250500000012835
+            },
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621
+              ],
+              "emitted_tokens": [
+                4409
+              ],
+              "accepted": 0,
+              "requested_block_size": 3,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.045190699999693607,
+              "verify_http_seconds": 0.03873139999996056
+            },
+            {
+              "draft_tokens": [
+                308
+              ],
+              "emitted_tokens": [
+                308,
+                621
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.022320900000067923,
+              "verify_http_seconds": 0.025872200000321754
+            },
+            {
+              "draft_tokens": [
+                220
+              ],
+              "emitted_tokens": [
+                220
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.021696300000257907,
+              "verify_http_seconds": 0.013973600000099395
+            }
+          ],
+          "proposed_tokens": 17,
+          "accepted_tokens": 10,
+          "prompt": "def fibonacci(n):\n    ",
+          "reference_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.21390399999972942,
+          "speculative_seconds": 0.5279231999998046,
+          "observed_ratio": 0.40518014741501907
+        },
+        {
+          "tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                11,
+                362,
+                7222,
+                125494
+              ],
+              "emitted_tokens": [
+                129514
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 2,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 6,
+              "full_reset_tokens": 6,
+              "draft_seconds": 0.07157099999994898,
+              "verify_http_seconds": 0.03751539999984743
+            },
+            {
+              "draft_tokens": [
+                91604,
+                5208
+              ],
+              "emitted_tokens": [
+                4172
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 7,
+              "draft_seconds": 0.032342099999823404,
+              "verify_http_seconds": 0.033265099999880476
+            },
+            {
+              "draft_tokens": [
+                64
+              ],
+              "emitted_tokens": [
+                64,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.021957299999940005,
+              "verify_http_seconds": 0.028207400000155758
+            },
+            {
+              "draft_tokens": [
+                220
+              ],
+              "emitted_tokens": [
+                128504
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.023273499999959313,
+              "verify_http_seconds": 0.02819160000035481
+            },
+            {
+              "draft_tokens": [
+                43786
+              ],
+              "emitted_tokens": [
+                43786,
+                258
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.020519700000022567,
+              "verify_http_seconds": 0.026651700000002165
+            },
+            {
+              "draft_tokens": [
+                46555
+              ],
+              "emitted_tokens": [
+                46555,
+                74
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 2,
+              "policy_decision": "sustained_high_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.021083699999962846,
+              "verify_http_seconds": 0.026116900000033638
+            },
+            {
+              "draft_tokens": [
+                22396,
+                129514
+              ],
+              "emitted_tokens": [
+                306
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.03168840000034834,
+              "verify_http_seconds": 0.031676900000093156
+            },
+            {
+              "draft_tokens": [
+                6591
+              ],
+              "emitted_tokens": [
+                1536
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.021201900000050955,
+              "verify_http_seconds": 0.026050500000110333
+            },
+            {
+              "draft_tokens": [
+                6591
+              ],
+              "emitted_tokens": [
+                482
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "low_acceptance",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.02063399999997273,
+              "verify_http_seconds": 0.0270012000000861
+            },
+            {
+              "draft_tokens": [
+                128569
+              ],
+              "emitted_tokens": [
+                128569,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "collecting_evidence",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.023069700000178273,
+              "verify_http_seconds": 0.028233800000180054
+            },
+            {
+              "draft_tokens": [
+                128504
+              ],
+              "emitted_tokens": [
+                128504,
+                43786
+              ],
+              "accepted": 1,
+              "requested_block_size": 1,
+              "next_block_size": 1,
+              "policy_decision": "terminal",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.02086039999994682,
+              "verify_http_seconds": 0.025444299999890063
+            }
+          ],
+          "proposed_tokens": 16,
+          "accepted_tokens": 5,
+          "prompt": "Türkiye'nin başkenti",
+          "reference_tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.22097809999968376,
+          "speculative_seconds": 0.6521693999998206,
+          "observed_ratio": 0.3388354314074603
+        }
+      ]
+    },
+    {
+      "policy": "fixed",
+      "path": "artifacts\\block-policy-abba-ready-2026-12-06-3-fixed.json",
+      "cases": [
+        {
+          "tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                1667,
+                264,
+                7177,
+                1849
+              ],
+              "emitted_tokens": [
+                1667,
+                264,
+                7177,
+                315
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 8,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.14445040000009612,
+              "verify_http_seconds": 0.04238680000025852
+            },
+            {
+              "draft_tokens": [
+                7388,
+                13,
+                576,
+                7177
+              ],
+              "emitted_tokens": [
+                279
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 12,
+              "draft_seconds": 0.05382390000022497,
+              "verify_http_seconds": 0.04457769999999073
+            },
+            {
+              "draft_tokens": [
+                1852,
+                943,
+                13,
+                576
+              ],
+              "emitted_tokens": [
+                1852,
+                1379
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 13,
+              "draft_seconds": 0.07124489999978323,
+              "verify_http_seconds": 0.04240700000036668
+            },
+            {
+              "draft_tokens": [
+                438,
+                279,
+                7177,
+                315
+              ],
+              "emitted_tokens": [
+                438,
+                279,
+                1372
+              ],
+              "accepted": 2,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 15,
+              "draft_seconds": 0.06251239999983227,
+              "verify_http_seconds": 0.048112399999808986
+            },
+            {
+              "draft_tokens": [
+                315,
+                7388,
+                13,
+                576
+              ],
+              "emitted_tokens": [
+                315,
+                7388,
+                13,
+                8886
+              ],
+              "accepted": 3,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.05868929999996908,
+              "verify_http_seconds": 0.04029110000010405
+            },
+            {
+              "draft_tokens": [
+                882,
+                279
+              ],
+              "emitted_tokens": [
+                1681
+              ],
+              "accepted": 0,
+              "requested_block_size": 2,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 22,
+              "draft_seconds": 0.036718000000291795,
+              "verify_http_seconds": 0.03835460000027524
+            },
+            {
+              "draft_tokens": [
+                374
+              ],
+              "emitted_tokens": [
+                702
+              ],
+              "accepted": 0,
+              "requested_block_size": 1,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 23,
+              "draft_seconds": 0.02977329999976064,
+              "verify_http_seconds": 0.03815020000001823
+            }
+          ],
+          "proposed_tokens": 23,
+          "accepted_tokens": 9,
+          "prompt": "A computer handles a queue of requests by",
+          "reference_tokens": [
+            1667,
+            264,
+            7177,
+            315,
+            279,
+            1852,
+            1379,
+            438,
+            279,
+            1372,
+            315,
+            7388,
+            13,
+            8886,
+            1681,
+            702
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.23542500000030486,
+          "speculative_seconds": 0.7825368999997409,
+          "observed_ratio": 0.30084843283477475
+        },
+        {
+          "tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                421,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                421,
+                308,
+                621,
+                220,
+                15
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 5,
+              "full_reset_tokens": 5,
+              "draft_seconds": 0.07261960000005274,
+              "verify_http_seconds": 0.04137730000002193
+            },
+            {
+              "draft_tokens": [
+                476,
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                510
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 10,
+              "draft_seconds": 0.05891529999962586,
+              "verify_http_seconds": 0.04119239999999991
+            },
+            {
+              "draft_tokens": [
+                260,
+                470,
+                220,
+                15
+              ],
+              "emitted_tokens": [
+                260,
+                470,
+                220,
+                15,
+                198
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.05580939999981638,
+              "verify_http_seconds": 0.04937430000018139
+            },
+            {
+              "draft_tokens": [
+                257,
+                421,
+                308,
+                621
+              ],
+              "emitted_tokens": [
+                257,
+                4409
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.07647570000017367,
+              "verify_http_seconds": 0.05777429999989181
+            },
+            {
+              "draft_tokens": [
+                308,
+                621,
+                220
+              ],
+              "emitted_tokens": [
+                308,
+                621,
+                220
+              ],
+              "accepted": 3,
+              "requested_block_size": 3,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.061974499999905674,
+              "verify_http_seconds": 0.030714800000168907
+            }
+          ],
+          "proposed_tokens": 19,
+          "accepted_tokens": 12,
+          "prompt": "def fibonacci(n):\n    ",
+          "reference_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15,
+            510,
+            260,
+            470,
+            220,
+            15,
+            198,
+            257,
+            4409,
+            308,
+            621,
+            220
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.3279458000001796,
+          "speculative_seconds": 0.5735964000000422,
+          "observed_ratio": 0.5717361545507529
+        },
+        {
+          "tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "blocks": [
+            {
+              "draft_tokens": [
+                11,
+                362,
+                7222,
+                125494
+              ],
+              "emitted_tokens": [
+                129514
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 6,
+              "full_reset_tokens": 6,
+              "draft_seconds": 0.09889019999991433,
+              "verify_http_seconds": 0.047964800000045216
+            },
+            {
+              "draft_tokens": [
+                91604,
+                5208,
+                129514,
+                91604
+              ],
+              "emitted_tokens": [
+                4172
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 7,
+              "draft_seconds": 0.07251419999965947,
+              "verify_http_seconds": 0.038277499999821885
+            },
+            {
+              "draft_tokens": [
+                64,
+                11,
+                220,
+                17
+              ],
+              "emitted_tokens": [
+                64,
+                11,
+                128504
+              ],
+              "accepted": 2,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 8,
+              "draft_seconds": 0.0512868000000708,
+              "verify_http_seconds": 0.03896680000025299
+            },
+            {
+              "draft_tokens": [
+                43786,
+                258,
+                46555,
+                74
+              ],
+              "emitted_tokens": [
+                43786,
+                258,
+                46555,
+                74,
+                306
+              ],
+              "accepted": 4,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 11,
+              "draft_seconds": 0.05261269999982687,
+              "verify_http_seconds": 0.040911900000082824
+            },
+            {
+              "draft_tokens": [
+                6591,
+                11,
+                128504,
+                43786
+              ],
+              "emitted_tokens": [
+                1536
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 16,
+              "draft_seconds": 0.052657799999906274,
+              "verify_http_seconds": 0.03822390000004816
+            },
+            {
+              "draft_tokens": [
+                6591,
+                129514,
+                4172,
+                64
+              ],
+              "emitted_tokens": [
+                482
+              ],
+              "accepted": 0,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 17,
+              "draft_seconds": 0.05491940000001705,
+              "verify_http_seconds": 0.04034610000007888
+            },
+            {
+              "draft_tokens": [
+                128569,
+                128569,
+                11,
+                128504
+              ],
+              "emitted_tokens": [
+                128569,
+                11
+              ],
+              "accepted": 1,
+              "requested_block_size": 4,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 18,
+              "draft_seconds": 0.0552903999996488,
+              "verify_http_seconds": 0.038617599999724916
+            },
+            {
+              "draft_tokens": [
+                128504,
+                43786
+              ],
+              "emitted_tokens": [
+                128504,
+                43786
+              ],
+              "accepted": 2,
+              "requested_block_size": 2,
+              "next_block_size": 4,
+              "policy_decision": "fixed",
+              "sync_decoded_tokens": 1,
+              "full_reset_tokens": 20,
+              "draft_seconds": 0.03290569999990112,
+              "verify_http_seconds": 0.019373900000118738
+            }
+          ],
+          "proposed_tokens": 30,
+          "accepted_tokens": 9,
+          "prompt": "Türkiye'nin başkenti",
+          "reference_tokens": [
+            129514,
+            4172,
+            64,
+            11,
+            128504,
+            43786,
+            258,
+            46555,
+            74,
+            306,
+            1536,
+            482,
+            128569,
+            11,
+            128504,
+            43786
+          ],
+          "matches_reference": true,
+          "baseline_seconds": 0.3154210999996394,
+          "speculative_seconds": 0.8175713000000542,
+          "observed_ratio": 0.38580255936041113
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "fixed": {
+      "cases": 6,
+      "blocks": 40,
+      "proposed_tokens": 144,
+      "accepted_tokens": 60,
+      "total_seconds": 4.149652500000229,
+      "median_case_seconds": 0.7434172499999931
+    },
+    "adaptive": {
+      "cases": 6,
+      "blocks": 52,
+      "proposed_tokens": 104,
+      "accepted_tokens": 46,
+      "total_seconds": 3.7909326999997575,
+      "median_case_seconds": 0.65331389999983
+    }
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "completed": true,
+  "scope": "independent quantization, same parameter count, loopback only",
+  "tokenizer_metadata_sha256": "81f45c2c698879f9960cf8a8156cbc79dcc21dae65558d16b0378aeb596676e7",
+  "draft_sync": "incremental KV suffix synchronization",
+  "serial_models": false,
+  "speed_benchmark": false,
+  "cases": [
+    {
+      "tokens": [
+        1667,
+        264,
+        7177,
+        315,
+        279,
+        1852,
+        1379,
+        438,
+        279,
+        1372,
+        315,
+        7388,
+        13,
+        8886,
+        1681,
+        702
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            1667,
+            264,
+            7177,
+            1849
+          ],
+          "emitted_tokens": [
+            1667,
+            264,
+            7177,
+            315
+          ],
+          "accepted": 3,
+          "draft_seconds": 0.13799719999951776,
+          "verify_http_seconds": 0.04069790000357898
+        },
+        {
+          "draft_tokens": [
+            7388,
+            13,
+            576,
+            7177
+          ],
+          "emitted_tokens": [
+            279
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.05081670000072336,
+          "verify_http_seconds": 0.03696050000144169
+        },
+        {
+          "draft_tokens": [
+            1852,
+            943,
+            13,
+            576
+          ],
+          "emitted_tokens": [
+            1852,
+            1379
+          ],
+          "accepted": 1,
+          "draft_seconds": 0.04933280000113882,
+          "verify_http_seconds": 0.035748800000874326
+        },
+        {
+          "draft_tokens": [
+            438,
+            279,
+            7177,
+            315
+          ],
+          "emitted_tokens": [
+            438,
+            279,
+            1372
+          ],
+          "accepted": 2,
+          "draft_seconds": 0.050706100002571475,
+          "verify_http_seconds": 0.03877420000208076
+        },
+        {
+          "draft_tokens": [
+            315,
+            7388,
+            13,
+            576
+          ],
+          "emitted_tokens": [
+            315,
+            7388,
+            13,
+            8886
+          ],
+          "accepted": 3,
+          "draft_seconds": 0.04974180000135675,
+          "verify_http_seconds": 0.03676339999947231
+        },
+        {
+          "draft_tokens": [
+            882,
+            279
+          ],
+          "emitted_tokens": [
+            1681
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.030673399996885564,
+          "verify_http_seconds": 0.03131280000525294
+        },
+        {
+          "draft_tokens": [
+            374
+          ],
+          "emitted_tokens": [
+            702
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.01993850000144448,
+          "verify_http_seconds": 0.025252999999793246
+        }
+      ],
+      "proposed_tokens": 23,
+      "accepted_tokens": 9,
+      "prompt": "A computer handles a queue of requests by",
+      "reference_tokens": [
+        1667,
+        264,
+        7177,
+        315,
+        279,
+        1852,
+        1379,
+        438,
+        279,
+        1372,
+        315,
+        7388,
+        13,
+        8886,
+        1681,
+        702
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.3737719999990077,
+      "speculative_seconds": 0.6696254999988014,
+      "observed_ratio": 0.558180654708754
+    },
+    {
+      "tokens": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        510,
+        260,
+        470,
+        220,
+        15,
+        198,
+        257,
+        4409,
+        308,
+        621,
+        220
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            421,
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15
+          ],
+          "accepted": 4,
+          "draft_seconds": 0.08409779999783495,
+          "verify_http_seconds": 0.04985039999883156
+        },
+        {
+          "draft_tokens": [
+            476,
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            510
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.07172060000448255,
+          "verify_http_seconds": 0.04728899999463465
+        },
+        {
+          "draft_tokens": [
+            260,
+            470,
+            220,
+            15
+          ],
+          "emitted_tokens": [
+            260,
+            470,
+            220,
+            15,
+            198
+          ],
+          "accepted": 4,
+          "draft_seconds": 0.07068099999742117,
+          "verify_http_seconds": 0.05614889999560546
+        },
+        {
+          "draft_tokens": [
+            257,
+            421,
+            308,
+            621
+          ],
+          "emitted_tokens": [
+            257,
+            4409
+          ],
+          "accepted": 1,
+          "draft_seconds": 0.1096901999990223,
+          "verify_http_seconds": 0.044142499995359685
+        },
+        {
+          "draft_tokens": [
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            308,
+            621,
+            220
+          ],
+          "accepted": 3,
+          "draft_seconds": 0.049636700001428835,
+          "verify_http_seconds": 0.05052929999510525
+        }
+      ],
+      "proposed_tokens": 19,
+      "accepted_tokens": 12,
+      "prompt": "def fibonacci(n):\n    ",
+      "reference_tokens": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        510,
+        260,
+        470,
+        220,
+        15,
+        198,
+        257,
+        4409,
+        308,
+        621,
+        220
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.21705259999725968,
+      "speculative_seconds": 0.6637472000002163,
+      "observed_ratio": 0.3270109463319604
+    },
+    {
+      "tokens": [
+        129514,
+        4172,
+        64,
+        11,
+        128504,
+        43786,
+        258,
+        46555,
+        74,
+        306,
+        1536,
+        482,
+        128569,
+        11,
+        128504,
+        43786
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            11,
+            362,
+            7222,
+            125494
+          ],
+          "emitted_tokens": [
+            129514
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.07714459999988321,
+          "verify_http_seconds": 0.038712699999450706
+        },
+        {
+          "draft_tokens": [
+            91604,
+            5208,
+            129514,
+            91604
+          ],
+          "emitted_tokens": [
+            4172
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.050706599999102764,
+          "verify_http_seconds": 0.037106399999174755
+        },
+        {
+          "draft_tokens": [
+            64,
+            11,
+            220,
+            17
+          ],
+          "emitted_tokens": [
+            64,
+            11,
+            128504
+          ],
+          "accepted": 2,
+          "draft_seconds": 0.050844400000642054,
+          "verify_http_seconds": 0.034979800002474803
+        },
+        {
+          "draft_tokens": [
+            43786,
+            258,
+            46555,
+            74
+          ],
+          "emitted_tokens": [
+            43786,
+            258,
+            46555,
+            74,
+            306
+          ],
+          "accepted": 4,
+          "draft_seconds": 0.04985889999807114,
+          "verify_http_seconds": 0.037772099996800534
+        },
+        {
+          "draft_tokens": [
+            6591,
+            11,
+            128504,
+            43786
+          ],
+          "emitted_tokens": [
+            1536
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.05166830000234768,
+          "verify_http_seconds": 0.040926300003775395
+        },
+        {
+          "draft_tokens": [
+            6591,
+            129514,
+            4172,
+            64
+          ],
+          "emitted_tokens": [
+            482
+          ],
+          "accepted": 0,
+          "draft_seconds": 0.05018069999641739,
+          "verify_http_seconds": 0.03723590000299737
+        },
+        {
+          "draft_tokens": [
+            128569,
+            128569,
+            11,
+            128504
+          ],
+          "emitted_tokens": [
+            128569,
+            11
+          ],
+          "accepted": 1,
+          "draft_seconds": 0.05043450000084704,
+          "verify_http_seconds": 0.03887630000099307
+        },
+        {
+          "draft_tokens": [
+            128504,
+            43786
+          ],
+          "emitted_tokens": [
+            128504,
+            43786
+          ],
+          "accepted": 2,
+          "draft_seconds": 0.031338300002971664,
+          "verify_http_seconds": 0.019301699998322874
+        }
+      ],
+      "proposed_tokens": 30,
+      "accepted_tokens": 9,
+      "prompt": "Türkiye'nin başkenti",
+      "reference_tokens": [
+        129514,
+        4172,
+        64,
+        11,
+        128504,
+        43786,
+        258,
+        46555,
+        74,
+        306,
+        1536,
+        482,
+        128569,
+        11,
+        128504,
+        43786
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.22920180000073742,
+      "speculative_seconds": 0.7541729000004125,
+      "observed_ratio": 0.3039114770639625
+    }
+  ],
+  "target_sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+  "draft_sha256": "26d035ea15c4a2853e8d20ffc56a76f6164e17dbb6c9e532c5766700c404519d",
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "metrics": {
+    "sessions_created": 3,
+    "verifications": 20,
+    "replay_hits": 0,
+    "conflicts": 0,
+    "native_failures": 0
+  }
+}

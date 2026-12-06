@@ -1,0 +1,434 @@
+[
+ {
+  "t": 0.0,
+  "ms": 28.5,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": false
+   }
+  ]
+ },
+ {
+  "t": 0.28,
+  "ms": 5.2,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 0.54,
+  "ms": 4.4,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 0.79,
+  "ms": 25.6,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 1.07,
+  "ms": 4.5,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 1.32,
+  "ms": 3.6,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 1.58,
+  "ms": 4.5,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 1.83,
+  "ms": 4.5,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 2.09,
+  "ms": 17.3,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 2.35,
+  "ms": 3.9,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 2.61,
+  "ms": 5.8,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 2.86,
+  "ms": 26.1,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 3.14,
+  "ms": 4.2,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 3.4,
+  "ms": 4.3,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 3.65,
+  "ms": 5.7,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 3.91,
+  "ms": 4.3,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 4.16,
+  "ms": 3.7,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 4.41,
+  "ms": 5.1,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 4.67,
+  "ms": 4.3,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 4.92,
+  "ms": 3.7,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 5.18,
+  "ms": 4.6,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 5.43,
+  "ms": 27.8,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 5.71,
+  "ms": 4.0,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 5.97,
+  "ms": 14.6,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 6.23,
+  "ms": 5.6,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 6.49,
+  "ms": 4.9,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ },
+ {
+  "t": 6.74,
+  "ms": 5.4,
+  "status": "ok",
+  "models": [
+   {
+    "model_name": "Qwen3-0.6B-GGUF",
+    "loaded": true,
+    "backend_alive": true,
+    "backend_health": "busy",
+    "status": "in_use",
+    "is_busy": true,
+    "is_streaming": true
+   }
+  ]
+ }
+]

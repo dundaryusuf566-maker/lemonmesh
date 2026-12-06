@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "scenario": "3 concurrent real requests, 1 node, max_inflight=1; RAM guard 512 MiB",
+  "results": [
+    {
+      "request": 0,
+      "http_status": 200,
+      "node": "local-cpu",
+      "admission_ms": 0.248,
+      "total_seconds": 1.5391017000001739,
+      "completion_tokens": 96,
+      "nonempty_answer": true
+    },
+    {
+      "request": 1,
+      "http_status": 200,
+      "node": "local-cpu",
+      "admission_ms": 3005.168,
+      "total_seconds": 4.474405000000843,
+      "completion_tokens": 96,
+      "nonempty_answer": true
+    },
+    {
+      "request": 2,
+      "http_status": 200,
+      "node": "local-cpu",
+      "admission_ms": 1516.962,
+      "total_seconds": 3.0395900000003166,
+      "completion_tokens": 96,
+      "nonempty_answer": true
+    }
+  ],
+  "max_observed_queue_depth": 2,
+  "max_observed_inflight": 1,
+  "queue_before": {
+    "queued_total": 0,
+    "admitted_from_queue": 0,
+    "queue_full": 0,
+    "timed_out": 0,
+    "cancelled": 0,
+    "memory_deferred": 0,
+    "timed_out_memory": 0,
+    "timed_out_capacity": 0,
+    "timed_out_fifo": 0,
+    "no_healthy_node": 0,
+    "wait_seconds_total": 0.0,
+    "wait_seconds_max": 0.0,
+    "depth": 0,
+    "capacity": 8,
+    "oldest_wait_seconds": 0.0,
+    "min_free_memory_bytes": 536870912,
+    "available_memory_bytes": 1452683264,
+    "memory_telemetry_available": true,
+    "waiting_reasons": {
+      "capacity": 0,
+      "memory": 0,
+      "fifo": 0
+    },
+    "timeout_seconds": 15
+  },
+  "queue_after": {
+    "queued_total": 2,
+    "admitted_from_queue": 2,
+    "queue_full": 0,
+    "timed_out": 0,
+    "cancelled": 0,
+    "memory_deferred": 0,
+    "timed_out_memory": 0,
+    "timed_out_capacity": 0,
+    "timed_out_fifo": 0,
+    "no_healthy_node": 0,
+    "wait_seconds_total": 4.514999999999418,
+    "wait_seconds_max": 3.0,
+    "depth": 0,
+    "capacity": 8,
+    "oldest_wait_seconds": 0.0,
+    "min_free_memory_bytes": 536870912,
+    "available_memory_bytes": 1404940288,
+    "memory_telemetry_available": true,
+    "waiting_reasons": {
+      "capacity": 0,
+      "memory": 0,
+      "fifo": 0
+    },
+    "timeout_seconds": 15
+  }
+}

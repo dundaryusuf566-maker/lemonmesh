@@ -1,0 +1,9 @@
+# Set models to the exact installed model IDs reported by Lemonade /v1/models.
+# Older installations may use http://127.0.0.1:8000/api/v1 instead.
+[[nodes]]
+name = "local-cpu"
+base_url = "http://127.0.0.1:13305/v1"
+models = ["REPLACE_WITH_INSTALLED_MODEL_ID"]
+max_inflight = 1
+health_mode = "lemonade"
+# api_key_env = "LEMONADE_API_KEY"

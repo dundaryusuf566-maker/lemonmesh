@@ -1,0 +1,502 @@
+{
+  "completed": true,
+  "model_sha256": "26d035ea15c4a2853e8d20ffc56a76f6164e17dbb6c9e532c5766700c404519d",
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "scope": "single resident draft; controlled target decisions, no end-to-end speed claim",
+  "cases": [
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "unchanged",
+      "decoded_tokens": 0,
+      "reset_tokens": 12,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        13,
+        576,
+        7177,
+        1849,
+        374,
+        6188
+      ],
+      "reset_tokens_output": [
+        13,
+        576,
+        7177,
+        1849,
+        374,
+        264
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "all_accepted_bonus",
+      "decoded_tokens": 1,
+      "reset_tokens": 13,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        504,
+        279,
+        7177,
+        1849,
+        315,
+        264
+      ],
+      "reset_tokens_output": [
+        504,
+        279,
+        7177,
+        1849,
+        315,
+        264
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "reject_first",
+      "decoded_tokens": 1,
+      "reset_tokens": 9,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        5413,
+        13,
+        576,
+        7177,
+        374,
+        264
+      ],
+      "reset_tokens_output": [
+        5413,
+        13,
+        576,
+        7177,
+        374,
+        264
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "reject_middle",
+      "decoded_tokens": 1,
+      "reset_tokens": 11,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        1714,
+        13,
+        576,
+        7177,
+        374,
+        264
+      ],
+      "reset_tokens_output": [
+        1714,
+        13,
+        576,
+        7177,
+        374,
+        264
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "truncate_only",
+      "decoded_tokens": 1,
+      "reset_tokens": 10,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        7177,
+        1849,
+        13,
+        576,
+        7177,
+        1849
+      ],
+      "reset_tokens_output": [
+        7177,
+        1849,
+        13,
+        576,
+        7177,
+        1849
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "truncate_to_prompt",
+      "decoded_tokens": 1,
+      "reset_tokens": 8,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        1667,
+        264,
+        7177,
+        1849,
+        13,
+        576
+      ],
+      "reset_tokens_output": [
+        1667,
+        264,
+        7177,
+        1849,
+        13,
+        576
+      ]
+    },
+    {
+      "prompt": "A computer handles a queue of requests by",
+      "scenario": "replace_entire_prefix",
+      "decoded_tokens": 2,
+      "reset_tokens": 2,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ],
+      "reset_tokens_output": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "unchanged",
+      "decoded_tokens": 0,
+      "reset_tokens": 9,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        15,
+        476,
+        308,
+        621,
+        220,
+        16
+      ],
+      "reset_tokens_output": [
+        15,
+        510,
+        260,
+        470,
+        220,
+        15
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "all_accepted_bonus",
+      "decoded_tokens": 1,
+      "reset_tokens": 10,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        504,
+        220,
+        15,
+        11,
+        470,
+        220
+      ],
+      "reset_tokens_output": [
+        198,
+        257,
+        470,
+        220,
+        15,
+        198
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "reject_first",
+      "decoded_tokens": 1,
+      "reset_tokens": 6,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        504,
+        279,
+        79683,
+        8500,
+        11,
+        419
+      ],
+      "reset_tokens_output": [
+        504,
+        279,
+        79683,
+        8500,
+        11,
+        419
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "reject_middle",
+      "decoded_tokens": 1,
+      "reset_tokens": 8,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        504,
+        220,
+        15,
+        11,
+        470,
+        220
+      ],
+      "reset_tokens_output": [
+        504,
+        220,
+        15,
+        11,
+        470,
+        220
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "truncate_only",
+      "decoded_tokens": 1,
+      "reset_tokens": 7,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        621,
+        220,
+        15,
+        476,
+        308,
+        621
+      ],
+      "reset_tokens_output": [
+        621,
+        220,
+        15,
+        476,
+        308,
+        621
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "truncate_to_prompt",
+      "decoded_tokens": 1,
+      "reset_tokens": 5,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        476
+      ],
+      "reset_tokens_output": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        476
+      ]
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "scenario": "replace_entire_prefix",
+      "decoded_tokens": 2,
+      "reset_tokens": 2,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ],
+      "reset_tokens_output": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "unchanged",
+      "decoded_tokens": 0,
+      "reset_tokens": 10,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        67,
+        14624,
+        421,
+        329,
+        37411,
+        2739
+      ],
+      "reset_tokens_output": [
+        67,
+        14624,
+        138156,
+        1536,
+        450,
+        2739
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "all_accepted_bonus",
+      "decoded_tokens": 1,
+      "reset_tokens": 11,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        72,
+        5208,
+        362,
+        7222,
+        125494,
+        2155
+      ],
+      "reset_tokens_output": [
+        72,
+        5208,
+        362,
+        7222,
+        125494,
+        2155
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "reject_first",
+      "decoded_tokens": 1,
+      "reset_tokens": 7,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        72,
+        5208,
+        595,
+        40024,
+        595,
+        40024
+      ],
+      "reset_tokens_output": [
+        72,
+        5208,
+        595,
+        40024,
+        595,
+        40024
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "reject_middle",
+      "decoded_tokens": 1,
+      "reset_tokens": 9,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        1616,
+        311,
+        633,
+        311,
+        279,
+        4226
+      ],
+      "reset_tokens_output": [
+        1616,
+        311,
+        633,
+        1526,
+        279,
+        6006
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "truncate_only",
+      "decoded_tokens": 1,
+      "reset_tokens": 8,
+      "continuation_matches": false,
+      "incremental_tokens": [
+        7222,
+        125494,
+        67,
+        14624,
+        421,
+        329
+      ],
+      "reset_tokens_output": [
+        7222,
+        74,
+        370,
+        84,
+        11,
+        362
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "truncate_to_prompt",
+      "decoded_tokens": 1,
+      "reset_tokens": 6,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        11,
+        362,
+        7222,
+        125494,
+        67,
+        14624
+      ],
+      "reset_tokens_output": [
+        11,
+        362,
+        7222,
+        125494,
+        67,
+        14624
+      ]
+    },
+    {
+      "prompt": "Türkiye'nin başkenti",
+      "scenario": "replace_entire_prefix",
+      "decoded_tokens": 2,
+      "reset_tokens": 2,
+      "continuation_matches": true,
+      "incremental_tokens": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ],
+      "reset_tokens_output": [
+        198,
+        9707,
+        11,
+        1879,
+        198,
+        9707
+      ]
+    }
+  ],
+  "recorded_decision_replay": {
+    "blocks_checked": 18,
+    "blocks_matched": 13,
+    "sync_decoded_tokens": 19,
+    "reset_decoded_tokens": 210,
+    "scope": "real resident draft with previously recorded target replies; not a live target benchmark"
+  },
+  "eos_rollback_passed": true,
+  "sync_decoded_tokens": 21,
+  "reset_decoded_tokens": 165,
+  "continuations_matching_reset": 15
+}

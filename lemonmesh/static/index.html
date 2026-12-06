@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LemonMesh status</title>
+<link rel="icon" href="/mesh/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/mesh/app.css">
+<script src="/mesh/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">LemonMesh</h1>
+  <span id="version" class="quiet"></span>
+  <span class="spacer"></span>
+  <span id="updated" class="quiet" aria-live="off"></span>
+  <button id="pause" type="button">Pause updates</button>
+</header>
+
+<main>
+  <section class="verdict" aria-live="polite">
+    <span id="lamp" class="lamp" aria-hidden="true"></span>
+    <p id="headline" class="headline">Connecting to the gateway…</p>
+    <p id="reason" class="reason"></p>
+  </section>
+
+  <form id="keyform" class="keyform" hidden>
+    <label for="key">This gateway requires an API key (the value of <code>LEMONMESH_API_KEY</code>).</label>
+    <div class="row">
+      <input id="key" type="password" autocomplete="off" spellcheck="false">
+      <button type="submit">Connect</button>
+    </div>
+    <p class="quiet">The key stays in this browser tab and is sent only to this gateway.</p>
+  </form>
+
+  <section class="flow" aria-label="Capacity">
+    <div class="lane">
+      <h2>Waiting</h2>
+      <div id="queue-slots" class="slots" role="img"></div>
+      <p id="queue-note" class="quiet"></p>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div id="node-lanes" class="nodes"></div>
+  </section>
+
+  <div class="grid">
+    <section class="block wide">
+      <h2>Nodes</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th scope="col">Node</th><th scope="col">State</th><th scope="col">Ready models</th>
+            <th scope="col" class="n">Running</th><th scope="col" class="n">Served</th>
+            <th scope="col" class="n">Failed</th><th scope="col" class="n">Rejected</th>
+            <th scope="col">Context window</th><th scope="col" class="n">Measured speed</th>
+          </tr></thead>
+          <tbody id="node-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Memory on this PC</h2>
+      <div class="gauge" id="mem-gauge"><span id="mem-fill"></span><i id="mem-guard" title="Admission threshold"></i></div>
+      <p id="mem-note"></p>
+    </section>
+
+    <section class="block">
+      <h2>Turned away</h2>
+      <dl id="rejections" class="facts"></dl>
+    </section>
+
+    <section class="block">
+      <h2>Queue since start</h2>
+      <dl id="queue-facts" class="facts"></dl>
+    </section>
+
+    <section class="block">
+      <h2>Routing decisions</h2>
+      <dl id="routing" class="facts"></dl>
+    </section>
+
+    <section class="block">
+      <h2>Stopped by a deadline</h2>
+      <dl id="lifecycle" class="facts"></dl>
+    </section>
+  </div>
+</main>
+<footer class="quiet">Read-only view of <a href="/mesh/status">/mesh/status</a>. Refreshes every 2 seconds.</footer>
+</body>
+</html>

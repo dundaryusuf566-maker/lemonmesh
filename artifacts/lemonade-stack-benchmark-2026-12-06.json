@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-06T07:13:06.674100+00:00",
+  "model": "Qwen3-0.6B-GGUF",
+  "max_tokens": 64,
+  "hardware_before": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "processor": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 7887220736,
+      "available_bytes": 2224742400
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 254792429568,
+        "free_bytes": 27520405504
+      },
+      {
+        "path": "D:\\",
+        "total_bytes": 512107737088,
+        "free_bytes": 81187667968
+      }
+    ]
+  },
+  "warmups": [
+    {
+      "route": "direct",
+      "pair": -1,
+      "ok": true,
+      "first_text_seconds": 0.07535060000009253,
+      "total_seconds": 0.882978500000263,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 72.48194604962741,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "length",
+      "node": null,
+      "answer_sha256": "7b055cbf2e78e4706039bdf0eba5cabe8d6da85efbb2a83d3170942a63b74732"
+    },
+    {
+      "route": "gateway",
+      "pair": -1,
+      "ok": true,
+      "first_text_seconds": 0.021930100000190578,
+      "total_seconds": 0.7916202000001249,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 80.84685054776256,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 30
+        }
+      },
+      "finish_reason": "length",
+      "node": "local-cpu",
+      "answer_sha256": "7b055cbf2e78e4706039bdf0eba5cabe8d6da85efbb2a83d3170942a63b74732"
+    }
+  ],
+  "samples": [
+    {
+      "route": "direct",
+      "pair": 0,
+      "ok": true,
+      "first_text_seconds": 0.07807520000005752,
+      "total_seconds": 0.8635164000002078,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 74.11555819899263,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        }
+      },
+      "finish_reason": "length",
+      "node": null,
+      "answer_sha256": "0002d59982d0b001a215f3ec9ad14db809f36050ce61e3d02b0c4c55e01d6dae"
+    },
+    {
+      "route": "gateway",
+      "pair": 0,
+      "ok": true,
+      "first_text_seconds": 0.021222899999884248,
+      "total_seconds": 0.8025853999997707,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 79.74229284512063,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 30
+        }
+      },
+      "finish_reason": "length",
+      "node": "local-cpu",
+      "answer_sha256": "0002d59982d0b001a215f3ec9ad14db809f36050ce61e3d02b0c4c55e01d6dae"
+    },
+    {
+      "route": "gateway",
+      "pair": 1,
+      "ok": true,
+      "first_text_seconds": 0.07742609999968408,
+      "total_seconds": 0.8484707999996317,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 75.42982033091508,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      },
+      "finish_reason": "length",
+      "node": "local-cpu",
+      "answer_sha256": "410f6d3059db596e1924583df2e1f4a4aa59ad61960293274f232c492d299428"
+    },
+    {
+      "route": "direct",
+      "pair": 1,
+      "ok": true,
+      "first_text_seconds": 0.01856469999984256,
+      "total_seconds": 0.7914479000000938,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 80.86445109020116,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 30
+        }
+      },
+      "finish_reason": "length",
+      "node": null,
+      "answer_sha256": "410f6d3059db596e1924583df2e1f4a4aa59ad61960293274f232c492d299428"
+    },
+    {
+      "route": "direct",
+      "pair": 2,
+      "ok": true,
+      "first_text_seconds": 0.05963419999989128,
+      "total_seconds": 0.8517934000001333,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 75.13559039080367,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      },
+      "finish_reason": "length",
+      "node": null,
+      "answer_sha256": "9f2955a2b068eb27d9d89fb6811c7fa693c84c1e0da1ac6e185e218b4620c4f1"
+    },
+    {
+      "route": "gateway",
+      "pair": 2,
+      "ok": true,
+      "first_text_seconds": 0.02102869999998802,
+      "total_seconds": 0.7939335999999457,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 80.61127530060999,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 30
+        }
+      },
+      "finish_reason": "length",
+      "node": "local-cpu",
+      "answer_sha256": "9f2955a2b068eb27d9d89fb6811c7fa693c84c1e0da1ac6e185e218b4620c4f1"
+    },
+    {
+      "route": "gateway",
+      "pair": 3,
+      "ok": true,
+      "first_text_seconds": 0.07727359999989858,
+      "total_seconds": 0.848837999999887,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 75.3971900409837,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 5
+        }
+      },
+      "finish_reason": "length",
+      "node": "local-cpu",
+      "answer_sha256": "b88f8bfd9b0a0cb13943454c961b623f384a6088ecf2c6254f75da4032e6e46a"
+    },
+    {
+      "route": "direct",
+      "pair": 3,
+      "ok": true,
+      "first_text_seconds": 0.018278700000337267,
+      "total_seconds": 0.80859430000055,
+      "completion_tokens": 64,
+      "effective_tokens_per_second": 79.14970461695867,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 31,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 30
+        }
+      },
+      "finish_reason": "length",
+      "node": null,
+      "answer_sha256": "b88f8bfd9b0a0cb13943454c961b623f384a6088ecf2c6254f75da4032e6e46a"
+    }
+  ],
+  "method": {
+    "concurrency": 1,
+    "warmups_per_route": 1,
+    "order": "alternating direct/gateway and gateway/direct",
+    "cache": "not cleared; paired requests share the same prompt",
+    "first_text": "first nonempty content or reasoning SSE delta, not role/header",
+    "throughput": "server-reported completion tokens / full client elapsed time",
+    "limitations": "Single host; small sample; cache and thermal effects remain. Paired time delta is not isolated gateway overhead. No cold-start measurement."
+  },
+  "hardware_after": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "processor": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 7887220736,
+      "available_bytes": 2150305792
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 254792429568,
+        "free_bytes": 27520356352
+      },
+      {
+        "path": "D:\\",
+        "total_bytes": 512107737088,
+        "free_bytes": 81187667968
+      }
+    ]
+  },
+  "summary": {
+    "direct": {
+      "requests": 4,
+      "successes": 4,
+      "failures": 0,
+      "first_text_seconds_median": 0.03909944999986692,
+      "total_seconds_median": 0.8301938500003416,
+      "effective_tokens_per_second_median": 77.14264750388116
+    },
+    "gateway": {
+      "requests": 4,
+      "successes": 4,
+      "failures": 0,
+      "first_text_seconds_median": 0.049248249999891414,
+      "total_seconds_median": 0.8255280999997012,
+      "effective_tokens_per_second_median": 77.58605658801785
+    },
+    "paired_total_delta_seconds_median": -0.008808050000425283,
+    "paired_identical_answers": 4
+  }
+}

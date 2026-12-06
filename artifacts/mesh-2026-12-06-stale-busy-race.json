@@ -1,0 +1,1243 @@
+{
+  "started_utc": "2026-12-06T19:43:48.135412+00:00",
+  "model": "Qwen3-0.6B-GGUF",
+  "scope": "one PC, two Lemonade processes (CPU and Vulkan GPU); small sample, not a general benchmark",
+  "nodes": {
+    "local-cpu": {
+      "base_url": "http://127.0.0.1:13305/v1",
+      "health_mode": "lemonade",
+      "models": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "loaded": {
+        "Qwen3-0.6B-GGUF": {
+          "ctx_size": 1024,
+          "parallel": 1,
+          "device": "cpu"
+        }
+      },
+      "available": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "version": "2026.50.5"
+    },
+    "local-gpu": {
+      "base_url": "http://127.0.0.1:13306/v1",
+      "health_mode": "lemonade",
+      "models": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "loaded": {
+        "Qwen3-0.6B-GGUF": {
+          "ctx_size": 4096,
+          "parallel": 2,
+          "device": "gpu"
+        }
+      },
+      "available": [
+        "Qwen3-0.6B-GGUF"
+      ],
+      "version": "2026.50.5"
+    }
+  },
+  "hardware_before": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 16388005888,
+      "available_bytes": 5288480768
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 1022668115968,
+        "free_bytes": 117132963840
+      }
+    ]
+  },
+  "settings": {
+    "cpu_url": "http://127.0.0.1:13305/v1",
+    "gpu_url": "http://127.0.0.1:13306/v1",
+    "model": "Qwen3-0.6B-GGUF",
+    "requests": 12,
+    "max_tokens": 96,
+    "output": "artifacts\\mesh-2026-12-06.json"
+  },
+  "bursts": [
+    {
+      "config": "cpu_only",
+      "order": 0,
+      "requests": 12,
+      "successes": 1,
+      "wall_seconds": 1.4956313001457602,
+      "completion_tokens": 71,
+      "aggregate_tokens_per_second": 47.47159276024815,
+      "median_first_text_seconds": 0.39032349991612136,
+      "median_total_seconds": 1.3755258999299258,
+      "per_node": {
+        "local-cpu": 1
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 1,
+          "ok": true,
+          "first_text_seconds": 0.39032349991612136,
+          "total_seconds": 1.3755258999299258,
+          "completion_tokens": 71,
+          "effective_tokens_per_second": 51.61662168892421,
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 29,
+            "total_tokens": 100,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        }
+      ]
+    },
+    {
+      "config": "mesh",
+      "order": 1,
+      "requests": 12,
+      "successes": 7,
+      "wall_seconds": 8.049858800135553,
+      "completion_tokens": 461,
+      "aggregate_tokens_per_second": 57.26808524793468,
+      "median_first_text_seconds": 5.425292099826038,
+      "median_total_seconds": 6.175210099900141,
+      "per_node": {
+        "local-gpu": 2,
+        "local-cpu": 5
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": true,
+          "first_text_seconds": 7.394368599867448,
+          "total_seconds": 7.88278039987199,
+          "completion_tokens": 85,
+          "effective_tokens_per_second": 10.782997329391584,
+          "usage": {
+            "completion_tokens": 85,
+            "prompt_tokens": 29,
+            "total_tokens": 114,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-gpu",
+          "answer_sha256": "6f21a2e3c7e9c6b3cc6e3c2d92e89fe72b41454759bf19d8af0afa2ce2d294c9"
+        },
+        {
+          "index": 1,
+          "ok": true,
+          "first_text_seconds": 0.3495231999550015,
+          "total_seconds": 1.4470746000297368,
+          "completion_tokens": 71,
+          "effective_tokens_per_second": 49.06450572661629,
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 29,
+            "total_tokens": 100,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "first_text_seconds": 6.300244300160557,
+          "total_seconds": 7.164078800007701,
+          "completion_tokens": 56,
+          "effective_tokens_per_second": 7.8167761080377565,
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 28,
+            "total_tokens": 84,
+            "prompt_tokens_details": {
+              "cached_tokens": 27
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "a46cf4b5108cf6d72dc3769baac64c08b15b5ed4bdfeb8f975aaa375bd392990"
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "first_text_seconds": 5.425292099826038,
+          "total_seconds": 6.175210099900141,
+          "completion_tokens": 49,
+          "effective_tokens_per_second": 7.934952691049714,
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 28,
+            "total_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 27
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "aca77c313a22b9e765c57e8e47fc87e1d148cc05b7aa2c32db7605cadcb6b390"
+        },
+        {
+          "index": 4,
+          "ok": true,
+          "first_text_seconds": 4.440661900211126,
+          "total_seconds": 5.475057100178674,
+          "completion_tokens": 66,
+          "effective_tokens_per_second": 12.054668799316476,
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 28,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "3010f42c3300df53642ec553d0cc63ca336841fbeb9e841a5563defda4e43872"
+        },
+        {
+          "index": 5,
+          "ok": true,
+          "first_text_seconds": 1.3969135000370443,
+          "total_seconds": 2.3558201999403536,
+          "completion_tokens": 61,
+          "effective_tokens_per_second": 25.893317325976085,
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 28,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "37ccfa7116486f0ee70ffff5d996ebb03437b67f571fa6ac704e54dbcff7b599"
+        },
+        {
+          "index": 6,
+          "ok": true,
+          "first_text_seconds": 7.2855239999480546,
+          "total_seconds": 7.736722399946302,
+          "completion_tokens": 73,
+          "effective_tokens_per_second": 9.435520137119909,
+          "usage": {
+            "completion_tokens": 73,
+            "prompt_tokens": 28,
+            "total_tokens": 101,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-gpu",
+          "answer_sha256": "7cec93cb321cd12a42c099a2486f1c3bdb6157d92897c97acc4cfeb3010921e4"
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        }
+      ]
+    },
+    {
+      "config": "mesh",
+      "order": 2,
+      "requests": 12,
+      "successes": 2,
+      "wall_seconds": 2.9344307999126613,
+      "completion_tokens": 101,
+      "aggregate_tokens_per_second": 34.41894080548981,
+      "median_first_text_seconds": 1.4447275499114767,
+      "median_total_seconds": 2.036944199935533,
+      "per_node": {
+        "local-gpu": 1,
+        "local-cpu": 1
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 1,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 9,
+          "ok": true,
+          "first_text_seconds": 2.3060502998996526,
+          "total_seconds": 2.586044600000605,
+          "completion_tokens": 45,
+          "effective_tokens_per_second": 17.40109199972401,
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 28,
+            "total_tokens": 73,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-gpu",
+          "answer_sha256": "d3823b833e06bbe1015e32336b3451c254c4a4bafb8deea01320e24c66c9c8eb"
+        },
+        {
+          "index": 10,
+          "ok": true,
+          "first_text_seconds": 0.5834047999233007,
+          "total_seconds": 1.4878437998704612,
+          "completion_tokens": 56,
+          "effective_tokens_per_second": 37.63835962140355,
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 28,
+            "total_tokens": 84,
+            "prompt_tokens_details": {
+              "cached_tokens": 12
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "a6df07578d5e55a515fbe7b6333165d717fc1e681e9dddd4a2d5dc096e736248"
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        }
+      ]
+    },
+    {
+      "config": "cpu_only",
+      "order": 3,
+      "requests": 12,
+      "successes": 2,
+      "wall_seconds": 2.9038815000094473,
+      "completion_tokens": 159,
+      "aggregate_tokens_per_second": 54.754300407741404,
+      "median_first_text_seconds": 1.0308053499320522,
+      "median_total_seconds": 2.2375450999243185,
+      "per_node": {
+        "local-cpu": 2
+      },
+      "rows": [
+        {
+          "index": 0,
+          "ok": true,
+          "first_text_seconds": 0.3480354000348598,
+          "total_seconds": 1.6853549000807106,
+          "completion_tokens": 88,
+          "effective_tokens_per_second": 52.21452169853705,
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 29,
+            "total_tokens": 117,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "f9f942992ebe17793fbd6d038bd883f52da979f73ac982507b9ea1a963cf3550"
+        },
+        {
+          "index": 1,
+          "ok": true,
+          "first_text_seconds": 1.7135752998292446,
+          "total_seconds": 2.7897352997679263,
+          "completion_tokens": 71,
+          "effective_tokens_per_second": 25.450443275355326,
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 29,
+            "total_tokens": 100,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "finish_reason": "stop",
+          "node": "local-cpu",
+          "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 4,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 5,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 6,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 7,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 8,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 9,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 10,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        },
+        {
+          "index": 11,
+          "ok": false,
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "detail": {
+            "message": "No ready node for requested model",
+            "type": "lemonmesh_error",
+            "code": "http_503",
+            "param": null
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_requests_succeeded",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "mesh_used_both_nodes",
+      "passed": true,
+      "detail": [
+        "local-cpu",
+        "local-gpu"
+      ]
+    },
+    {
+      "name": "failover_detected",
+      "passed": true,
+      "detail": "0.01s"
+    },
+    {
+      "name": "failover_served_everything_on_cpu",
+      "passed": false,
+      "detail": {
+        "local-cpu": 2
+      }
+    },
+    {
+      "name": "recovered_uses_gpu_again",
+      "passed": false,
+      "detail": {
+        "local-gpu": 2,
+        "local-cpu": 2
+      }
+    },
+    {
+      "name": "no_capacity_leak",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "gpu_recipe_options": {
+    "ctx_size": 4096,
+    "llamacpp_args": "--parallel 2",
+    "llamacpp_backend": "vulkan"
+  },
+  "summary": {
+    "cpu_only": {
+      "wall_seconds_median": 2.1997564000776038,
+      "aggregate_tokens_per_second_median": 51.11294658399478,
+      "median_first_text_seconds": 0.7105644249240868,
+      "successes": 3,
+      "requests": 24
+    },
+    "mesh": {
+      "wall_seconds_median": 5.492144800024107,
+      "aggregate_tokens_per_second_median": 45.843513026712245,
+      "median_first_text_seconds": 3.4350098248687573,
+      "successes": 9,
+      "requests": 24
+    },
+    "mesh_vs_cpu_wall_ratio": 2.496705907904327
+  },
+  "failover_detect_seconds": 0.0061218999326229095,
+  "failover_burst": {
+    "requests": 6,
+    "successes": 2,
+    "wall_seconds": 2.7093243999406695,
+    "completion_tokens": 159,
+    "aggregate_tokens_per_second": 58.68621712611523,
+    "median_first_text_seconds": 0.8372712499694899,
+    "median_total_seconds": 2.048600099980831,
+    "per_node": {
+      "local-cpu": 2
+    },
+    "rows": [
+      {
+        "index": 0,
+        "ok": true,
+        "first_text_seconds": 0.13665109989233315,
+        "total_seconds": 1.4855162999592721,
+        "completion_tokens": 88,
+        "effective_tokens_per_second": 59.238663353887574,
+        "usage": {
+          "completion_tokens": 88,
+          "prompt_tokens": 29,
+          "total_tokens": 117,
+          "prompt_tokens_details": {
+            "cached_tokens": 28
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-cpu",
+        "answer_sha256": "f9f942992ebe17793fbd6d038bd883f52da979f73ac982507b9ea1a963cf3550"
+      },
+      {
+        "index": 1,
+        "ok": true,
+        "first_text_seconds": 1.5378914000466466,
+        "total_seconds": 2.61168390000239,
+        "completion_tokens": 71,
+        "effective_tokens_per_second": 27.185525782785206,
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 29,
+          "total_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 28
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-cpu",
+        "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+      },
+      {
+        "index": 2,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 3,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 4,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 5,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      }
+    ]
+  },
+  "recovery_seconds_to_reload": 3.5848089999053627,
+  "recovery_burst": {
+    "requests": 12,
+    "successes": 4,
+    "wall_seconds": 3.584767100168392,
+    "completion_tokens": 255,
+    "aggregate_tokens_per_second": 71.13432836069644,
+    "median_first_text_seconds": 2.175822300137952,
+    "median_total_seconds": 2.856545500108041,
+    "per_node": {
+      "local-gpu": 2,
+      "local-cpu": 2
+    },
+    "rows": [
+      {
+        "index": 0,
+        "ok": true,
+        "first_text_seconds": 3.169098899932578,
+        "total_seconds": 3.496298900106922,
+        "completion_tokens": 79,
+        "effective_tokens_per_second": 22.595322155546846,
+        "usage": {
+          "completion_tokens": 79,
+          "prompt_tokens": 29,
+          "total_tokens": 108,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-gpu",
+        "answer_sha256": "afb4806d3cbaf17b428bec4940087e0f8bdbbb96e6c4378e3a724d8ad4cd5779"
+      },
+      {
+        "index": 1,
+        "ok": true,
+        "first_text_seconds": 1.263779800152406,
+        "total_seconds": 2.392198400106281,
+        "completion_tokens": 71,
+        "effective_tokens_per_second": 29.679812509215623,
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 29,
+          "total_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 28
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-cpu",
+        "answer_sha256": "b920f4344bfb1a47b47131d49b90c4d9344bf7bc176b47bb027a4327abb7db78"
+      },
+      {
+        "index": 2,
+        "ok": true,
+        "first_text_seconds": 0.3351642000488937,
+        "total_seconds": 1.206046300008893,
+        "completion_tokens": 56,
+        "effective_tokens_per_second": 46.432711579635935,
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 28,
+          "total_tokens": 84,
+          "prompt_tokens_details": {
+            "cached_tokens": 27
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-cpu",
+        "answer_sha256": "a46cf4b5108cf6d72dc3769baac64c08b15b5ed4bdfeb8f975aaa375bd392990"
+      },
+      {
+        "index": 3,
+        "ok": true,
+        "first_text_seconds": 3.087864800123498,
+        "total_seconds": 3.3208926001098007,
+        "completion_tokens": 49,
+        "effective_tokens_per_second": 14.75506916374829,
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 28,
+          "total_tokens": 77,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "node": "local-gpu",
+        "answer_sha256": "aca77c313a22b9e765c57e8e47fc87e1d148cc05b7aa2c32db7605cadcb6b390"
+      },
+      {
+        "index": 4,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 5,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 6,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 7,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 8,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 9,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 10,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      },
+      {
+        "index": 11,
+        "ok": false,
+        "error": "HTTPError: HTTP Error 503: Service Unavailable",
+        "detail": {
+          "message": "No ready node for requested model",
+          "type": "lemonmesh_error",
+          "code": "http_503",
+          "param": null
+        }
+      }
+    ]
+  },
+  "final_status": {
+    "nodes": [
+      {
+        "name": "local-cpu",
+        "models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "healthy": true,
+        "max_inflight": 1,
+        "inflight": 0,
+        "dispatched": 11,
+        "completed": 11,
+        "failures": 0,
+        "rejected": 0,
+        "health_mode": "lemonade",
+        "ready_models": [],
+        "health_error": "no_ready_model",
+        "context_windows": {
+          "Qwen3-0.6B-GGUF": 1024
+        },
+        "devices": {
+          "Qwen3-0.6B-GGUF": "cpu"
+        }
+      },
+      {
+        "name": "local-gpu",
+        "models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "healthy": true,
+        "max_inflight": 2,
+        "inflight": 0,
+        "dispatched": 6,
+        "completed": 6,
+        "failures": 0,
+        "rejected": 0,
+        "health_mode": "lemonade",
+        "ready_models": [],
+        "health_error": "no_ready_model",
+        "context_windows": {
+          "Qwen3-0.6B-GGUF": 4096
+        },
+        "devices": {
+          "Qwen3-0.6B-GGUF": "gpu"
+        }
+      }
+    ],
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16,
+      "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+      "memory": {
+        "total_bytes": 16388005888,
+        "available_bytes": 5143117824
+      },
+      "disks": [
+        {
+          "path": "C:\\",
+          "total_bytes": 1022668115968,
+          "free_bytes": 117132185600
+        }
+      ]
+    },
+    "connections": {
+      "active": 1,
+      "limit": 64,
+      "rejected": 0
+    },
+    "uploads": {
+      "header_timeout": 0,
+      "body_timeout": 0
+    },
+    "upload_timeouts": {
+      "header": 10,
+      "body": 30
+    },
+    "lifecycle": {
+      "connect_timeout": 0,
+      "first_token_timeout": 0,
+      "idle_timeout": 0,
+      "total_timeout": 0,
+      "client_disconnected": 0
+    },
+    "upstream_timeouts": {
+      "connect": 10,
+      "first_token": 60,
+      "idle": 30,
+      "total": 300
+    },
+    "rejections": {
+      "context_length_exceeded": 0,
+      "other_client_error": 0,
+      "upstream_error": 0,
+      "stream_error_event": 0
+    },
+    "queue": {
+      "queued_total": 23,
+      "admitted_from_queue": 6,
+      "queue_full": 0,
+      "timed_out": 0,
+      "cancelled": 0,
+      "memory_deferred": 0,
+      "timed_out_memory": 0,
+      "timed_out_capacity": 0,
+      "timed_out_fifo": 0,
+      "no_healthy_node": 27,
+      "wait_seconds_total": 90.57635700027458,
+      "wait_seconds_max": 7.5838612001389265,
+      "timed_out_health": 0,
+      "timed_out_busy": 0,
+      "busy_not_ready_waits": 25,
+      "depth": 0,
+      "capacity": 64,
+      "oldest_wait_seconds": 0.0,
+      "min_free_memory_bytes": 536870912,
+      "available_memory_bytes": 5143117824,
+      "memory_telemetry_available": true,
+      "waiting_reasons": {
+        "capacity": 0,
+        "memory": 0,
+        "fifo": 0,
+        "health": 0,
+        "busy": 0
+      },
+      "timeout_seconds": 300
+    }
+  },
+  "passed": false,
+  "gpu_restored": true,
+  "hardware_after": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+    "memory": {
+      "total_bytes": 16388005888,
+      "available_bytes": 5149380608
+    },
+    "disks": [
+      {
+        "path": "C:\\",
+        "total_bytes": 1022668115968,
+        "free_bytes": 117132185600
+      }
+    ]
+  }
+}

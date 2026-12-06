@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "checks": [
+    "reference_fixture_has_enough_tokens",
+    "session_creation_retry_is_identical",
+    "lost_response_retry_does_not_redecode_or_advance_kv",
+    "partial_acceptance_and_correction_match_reference",
+    "reject_expected_version_before_native_call",
+    "reject_position_before_native_call",
+    "reject_prefix_sha256_before_native_call",
+    "reject_model_sha256_before_native_call",
+    "reject_tokenizer_fingerprint_before_native_call",
+    "same_id_changed_body_rejected",
+    "concurrent_duplicate_responses_identical",
+    "concurrent_duplicate_executes_one_verification_and_one_bonus_decode",
+    "second_commit_continues_reference_sequence",
+    "older_retry_does_not_rewind_newer_commit",
+    "output_budget_preserved_over_http",
+    "final_kv_position_exact",
+    "delete_clears_real_kv_state"
+  ],
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "model_sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+  "scope": "real greedy worker over loopback; oracle candidates; no independent draft or speed claim",
+  "passed_count": 17,
+  "metrics": {
+    "sessions_created": 1,
+    "verifications": 3,
+    "replay_hits": 4,
+    "conflicts": 7,
+    "native_failures": 0
+  },
+  "final_emitted_tokens": [
+    1667,
+    264,
+    7177,
+    315,
+    279,
+    1852,
+    1379,
+    438,
+    279,
+    1372,
+    315,
+    7388,
+    13,
+    8886,
+    1681,
+    702
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "completed": true,
+  "transport_checks": [
+    {
+      "name": "code_add_transport",
+      "passed": true
+    },
+    {
+      "name": "document_8_transport",
+      "passed": true
+    },
+    {
+      "name": "document_24_transport",
+      "passed": true
+    },
+    {
+      "name": "document_48_transport",
+      "passed": true
+    },
+    {
+      "name": "oversized_context_rejected_consistently",
+      "passed": true
+    },
+    {
+      "name": "overflow_error_code_preserved",
+      "passed": true
+    },
+    {
+      "name": "recovers_after_context_error",
+      "passed": true
+    },
+    {
+      "name": "four_concurrent_streams_complete",
+      "passed": true
+    },
+    {
+      "name": "agent_burst_exercised_queue",
+      "passed": true
+    },
+    {
+      "name": "no_capacity_leak",
+      "passed": true
+    },
+    {
+      "name": "burst_has_no_queue_failures",
+      "passed": true
+    }
+  ],
+  "quality_checks": [
+    {
+      "name": "code_add_answer",
+      "passed": true
+    },
+    {
+      "name": "document_8_answer",
+      "passed": true
+    },
+    {
+      "name": "document_24_answer",
+      "passed": true
+    },
+    {
+      "name": "document_48_answer",
+      "passed": true
+    },
+    {
+      "name": "agent_markers_exact",
+      "passed": true
+    },
+    {
+      "name": "no_other_agent_marker_observed",
+      "passed": true
+    }
+  ],
+  "pairs": [
+    {
+      "name": "code_add",
+      "direct": {
+        "status": 200,
+        "answer": "```python\ndef add(a, b):\n    return a + b\n```",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 42,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 59
+        },
+        "node": null,
+        "admission_ms": null,
+        "seconds": 0.3697055000811815
+      },
+      "gateway": {
+        "status": 200,
+        "answer": "```python\ndef add(a, b):\n    return a + b\n```",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 42,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 59
+        },
+        "node": "local-cpu",
+        "admission_ms": 0.164,
+        "seconds": 0.40187439997680485
+      }
+    },
+    {
+      "name": "document_8",
+      "direct": {
+        "status": 200,
+        "answer": "ZX004Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 145,
+          "total_tokens": 151,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "node": null,
+        "admission_ms": null,
+        "seconds": 0.39719290006905794
+      },
+      "gateway": {
+        "status": 200,
+        "answer": "ZX004Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 145,
+          "total_tokens": 151,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "node": "local-cpu",
+        "admission_ms": 0.125,
+        "seconds": 0.3986237000208348
+      }
+    },
+    {
+      "name": "document_24",
+      "direct": {
+        "status": 200,
+        "answer": "ZX012Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 369,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 375
+        },
+        "node": null,
+        "admission_ms": null,
+        "seconds": 0.8459590000566095
+      },
+      "gateway": {
+        "status": 200,
+        "answer": "ZX012Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 369,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 375
+        },
+        "node": "local-cpu",
+        "admission_ms": 1.534,
+        "seconds": 0.8166775999125093
+      }
+    },
+    {
+      "name": "document_48",
+      "direct": {
+        "status": 200,
+        "answer": "ZX024Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 705,
+          "total_tokens": 711,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "node": null,
+        "admission_ms": null,
+        "seconds": 1.5365867000073195
+      },
+      "gateway": {
+        "status": 200,
+        "answer": "ZX024Q",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 705,
+          "total_tokens": 711,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "node": "local-cpu",
+        "admission_ms": 15.783,
+        "seconds": 1.6126307998783886
+      }
+    }
+  ],
+  "scope": "small local functional suite; no general model-quality or speed score",
+  "model": "Qwen3-0.6B-GGUF",
+  "recipe_options": {
+    "ctx_size": 1024,
+    "llamacpp_args": "--parallel 1",
+    "llamacpp_backend": "cpu"
+  },
+  "before": {
+    "nodes": [
+      {
+        "name": "local-cpu",
+        "models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "healthy": true,
+        "max_inflight": 1,
+        "inflight": 0,
+        "dispatched": 2,
+        "completed": 2,
+        "failures": 0,
+        "rejected": 0,
+        "health_mode": "lemonade",
+        "ready_models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "health_error": null,
+        "context_windows": {}
+      }
+    ],
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16,
+      "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+      "memory": {
+        "total_bytes": 16388005888,
+        "available_bytes": 5435965440
+      },
+      "disks": [
+        {
+          "path": "C:\\",
+          "total_bytes": 1022668115968,
+          "free_bytes": 118673145856
+        }
+      ]
+    },
+    "connections": {
+      "active": 1,
+      "limit": 64,
+      "rejected": 0
+    },
+    "uploads": {
+      "header_timeout": 0,
+      "body_timeout": 0
+    },
+    "upload_timeouts": {
+      "header": 10,
+      "body": 30
+    },
+    "lifecycle": {
+      "connect_timeout": 0,
+      "first_token_timeout": 0,
+      "idle_timeout": 0,
+      "total_timeout": 0,
+      "client_disconnected": 0
+    },
+    "upstream_timeouts": {
+      "connect": 10,
+      "first_token": 60,
+      "idle": 30,
+      "total": 300
+    },
+    "rejections": {
+      "context_length_exceeded": 0,
+      "other_client_error": 0,
+      "upstream_error": 0,
+      "stream_error_event": 0
+    },
+    "queue": {
+      "queued_total": 0,
+      "admitted_from_queue": 0,
+      "queue_full": 0,
+      "timed_out": 0,
+      "cancelled": 0,
+      "memory_deferred": 0,
+      "timed_out_memory": 0,
+      "timed_out_capacity": 0,
+      "timed_out_fifo": 0,
+      "no_healthy_node": 0,
+      "wait_seconds_total": 0.0,
+      "wait_seconds_max": 0.0,
+      "timed_out_health": 0,
+      "depth": 0,
+      "capacity": 8,
+      "oldest_wait_seconds": 0.0,
+      "min_free_memory_bytes": 536870912,
+      "available_memory_bytes": 5435965440,
+      "memory_telemetry_available": true,
+      "waiting_reasons": {
+        "capacity": 0,
+        "memory": 0,
+        "fifo": 0,
+        "health": 0
+      },
+      "timeout_seconds": 15
+    }
+  },
+  "overflow": {
+    "direct": {
+      "status": 400,
+      "error": "{\"error\":{\"code\":\"context_length_exceeded\",\"details\":{\"backend\":\"llama-server\",\"response\":{\"error\":{\"code\":400,\"message\":\"request (5633 tokens) exceeds the available context size (1024 tokens), try increasing it\",\"n_ctx\":1024,\"n_prompt_tokens\":5633,\"type\":\"exceed_context_size_error\"}}},\"message\":\"request (5633 tokens) exceeds the available context size (1024 tokens), try increasing it\",\"status_code\":400,\"type\":\"invalid_request_error\"}}",
+      "seconds": 0.10026880004443228
+    },
+    "gateway": {
+      "status": 400,
+      "error": "{\"error\": {\"message\": \"Prompt is 5633 tokens but the model on node 'local-cpu' is loaded with a 1024-token context window.\", \"type\": \"invalid_request_error\", \"code\": \"context_length_exceeded\", \"param\": \"messages\", \"lemonmesh\": {\"upstream_status\": 400, \"node\": \"local-cpu\", \"context_window\": 1024, \"prompt_tokens\": 5633, \"overflow_tokens\": 4609, \"hint\": \"Shorten or split the conversation, lower max_tokens, or load the model with a larger ctx_size in Lemonade.\"}}}",
+      "seconds": 0.07456069998443127
+    }
+  },
+  "recovery": {
+    "status": 200,
+    "answer": "READY.",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 21,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 24
+    },
+    "node": "local-cpu",
+    "admission_ms": 0.164,
+    "seconds": 0.11825430020689964
+  },
+  "agents": [
+    {
+      "agent": 0,
+      "expected": "AGENT_0_CEDAR",
+      "status": 200,
+      "answer": "AGENT_0_CEDAR",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 42,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "node": "local-cpu",
+      "admission_ms": 357.986,
+      "seconds": 0.6675858001690358
+    },
+    {
+      "agent": 1,
+      "expected": "AGENT_1_CEDAR",
+      "status": 200,
+      "answer": "AGENT_1_CEDAR",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 42,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "node": "local-cpu",
+      "admission_ms": 524.326,
+      "seconds": 0.8626689000520855
+    },
+    {
+      "agent": 2,
+      "expected": "AGENT_2_CEDAR",
+      "status": 200,
+      "answer": "AGENT_2_CEDAR",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 42,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "node": "local-cpu",
+      "admission_ms": 181.599,
+      "seconds": 0.49982789997011423
+    },
+    {
+      "agent": 3,
+      "expected": "AGENT_3_CEDAR",
+      "status": 200,
+      "answer": "AGENT_3_CEDAR",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 42,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "node": "local-cpu",
+      "admission_ms": 1.504,
+      "seconds": 0.3236128001008183
+    }
+  ],
+  "after": {
+    "nodes": [
+      {
+        "name": "local-cpu",
+        "models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "healthy": true,
+        "max_inflight": 1,
+        "inflight": 0,
+        "dispatched": 12,
+        "completed": 11,
+        "failures": 0,
+        "rejected": 1,
+        "health_mode": "lemonade",
+        "ready_models": [
+          "Qwen3-0.6B-GGUF"
+        ],
+        "health_error": null,
+        "context_windows": {
+          "Qwen3-0.6B-GGUF": 1024
+        }
+      }
+    ],
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16,
+      "processor": "AMD Ryzen 7 6800H with Radeon Graphics",
+      "memory": {
+        "total_bytes": 16388005888,
+        "available_bytes": 5288484864
+      },
+      "disks": [
+        {
+          "path": "C:\\",
+          "total_bytes": 1022668115968,
+          "free_bytes": 118673125376
+        }
+      ]
+    },
+    "connections": {
+      "active": 1,
+      "limit": 64,
+      "rejected": 0
+    },
+    "uploads": {
+      "header_timeout": 0,
+      "body_timeout": 0
+    },
+    "upload_timeouts": {
+      "header": 10,
+      "body": 30
+    },
+    "lifecycle": {
+      "connect_timeout": 0,
+      "first_token_timeout": 0,
+      "idle_timeout": 0,
+      "total_timeout": 0,
+      "client_disconnected": 0
+    },
+    "upstream_timeouts": {
+      "connect": 10,
+      "first_token": 60,
+      "idle": 30,
+      "total": 300
+    },
+    "rejections": {
+      "context_length_exceeded": 1,
+      "other_client_error": 0,
+      "upstream_error": 0,
+      "stream_error_event": 0
+    },
+    "queue": {
+      "queued_total": 3,
+      "admitted_from_queue": 3,
+      "queue_full": 0,
+      "timed_out": 0,
+      "cancelled": 0,
+      "memory_deferred": 0,
+      "timed_out_memory": 0,
+      "timed_out_capacity": 0,
+      "timed_out_fifo": 0,
+      "no_healthy_node": 0,
+      "wait_seconds_total": 1.0624477001838386,
+      "wait_seconds_max": 0.52431570016779,
+      "timed_out_health": 0,
+      "depth": 0,
+      "capacity": 8,
+      "oldest_wait_seconds": 0.0,
+      "min_free_memory_bytes": 536870912,
+      "available_memory_bytes": 5288484864,
+      "memory_telemetry_available": true,
+      "waiting_reasons": {
+        "capacity": 0,
+        "memory": 0,
+        "fifo": 0,
+        "health": 0
+      },
+      "timeout_seconds": 15
+    }
+  },
+  "agent_queue_delta": {
+    "queued_total": 3,
+    "admitted_from_queue": 3,
+    "timed_out": 0,
+    "queue_full": 0
+  },
+  "transport_passed": true,
+  "quality_passed": true
+}

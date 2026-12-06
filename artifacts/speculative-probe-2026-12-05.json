@@ -1,0 +1,390 @@
+{
+  "started_utc": "2026-12-05T15:07:17.134984+00:00",
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "model_sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+  "samples": [
+    {
+      "run": 0,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.8411181999981636,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "verification_steps": 0.0
+      },
+      "acceptance_fraction": null,
+      "token_ids_sha256": "5a809249cb96714663c66fb4b0acd0d2c323fefa28e85de843bd639f525aff58",
+      "content": " red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 276.981,
+        "prompt_per_token_ms": 3.4195185185185184,
+        "prompt_per_second": 292.438831544402,
+        "predicted_n": 96,
+        "predicted_ms": 1560.394,
+        "predicted_per_token_ms": 16.4252,
+        "predicted_per_second": 60.88205927477291
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 0,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.2310880000004545,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "verification_steps": 0.0
+      },
+      "acceptance_fraction": null,
+      "token_ids_sha256": "c46795e0fdfe4aceb9ebfeeb507117d48fcf8af9cdfece27f1c90f9cd7d1bc78",
+      "content": "Answer:\nA computer manages a queue of requests by processing them in a specific order, typically in a queue system. The queue is a list of requests waiting to be processed, and the computer processes them in the order they are received. The queue is used to manage the flow of requests and ensure that the system can handle incoming requests efficiently.\nThe answer is in the first paragraph. The second paragraph is about the queue system and the third is about the queue processing. The fourth paragraph",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 48.748,
+        "prompt_per_token_ms": 3.2498666666666667,
+        "prompt_per_second": 307.7049314843686,
+        "predicted_n": 96,
+        "predicted_ms": 1173.3,
+        "predicted_per_token_ms": 12.350526315789473,
+        "predicted_per_second": 80.96820932412852
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.407354500002839,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 9.0,
+        "accepted": 2.0,
+        "verification_steps": 2.0
+      },
+      "acceptance_fraction": 0.2222222222222222,
+      "token_ids_sha256": "5a809249cb96714663c66fb4b0acd0d2c323fefa28e85de843bd639f525aff58",
+      "content": " red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 200.22,
+        "prompt_per_token_ms": 2.4718518518518517,
+        "prompt_per_second": 404.5549895115373,
+        "predicted_n": 96,
+        "predicted_ms": 1204.951,
+        "predicted_per_token_ms": 12.683694736842105,
+        "predicted_per_second": 78.84138027189488,
+        "draft_n": 9,
+        "draft_n_accepted": 2
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.3714909999980591,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 21.0,
+        "accepted": 5.0,
+        "verification_steps": 3.0
+      },
+      "acceptance_fraction": 0.23809523809523808,
+      "token_ids_sha256": "c46795e0fdfe4aceb9ebfeeb507117d48fcf8af9cdfece27f1c90f9cd7d1bc78",
+      "content": "Answer:\nA computer manages a queue of requests by processing them in a specific order, typically in a queue system. The queue is a list of requests waiting to be processed, and the computer processes them in the order they are received. The queue is used to manage the flow of requests and ensure that the system can handle incoming requests efficiently.\nThe answer is in the first paragraph. The second paragraph is about the queue system and the third is about the queue processing. The fourth paragraph",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 43.229,
+        "prompt_per_token_ms": 2.8819333333333335,
+        "prompt_per_second": 346.9892895972611,
+        "predicted_n": 96,
+        "predicted_ms": 1322.371,
+        "predicted_per_token_ms": 13.919694736842107,
+        "predicted_per_second": 71.84065591275065,
+        "draft_n": 21,
+        "draft_n_accepted": 5
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "workload": "repetition",
+      "seconds": 1.382486800001061,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 9.0,
+        "accepted": 2.0,
+        "verification_steps": 2.0
+      },
+      "acceptance_fraction": 0.2222222222222222,
+      "token_ids_sha256": "5a809249cb96714663c66fb4b0acd0d2c323fefa28e85de843bd639f525aff58",
+      "content": " red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 173.708,
+        "prompt_per_token_ms": 2.1445432098765433,
+        "prompt_per_second": 466.299767425795,
+        "predicted_n": 96,
+        "predicted_ms": 1206.734,
+        "predicted_per_token_ms": 12.702463157894735,
+        "predicted_per_second": 78.72488883217014,
+        "draft_n": 9,
+        "draft_n_accepted": 2
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "workload": "ordinary",
+      "seconds": 1.2104515999999421,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 21.0,
+        "accepted": 5.0,
+        "verification_steps": 3.0
+      },
+      "acceptance_fraction": 0.23809523809523808,
+      "token_ids_sha256": "c46795e0fdfe4aceb9ebfeeb507117d48fcf8af9cdfece27f1c90f9cd7d1bc78",
+      "content": "Answer:\nA computer manages a queue of requests by processing them in a specific order, typically in a queue system. The queue is a list of requests waiting to be processed, and the computer processes them in the order they are received. The queue is used to manage the flow of requests and ensure that the system can handle incoming requests efficiently.\nThe answer is in the first paragraph. The second paragraph is about the queue system and the third is about the queue processing. The fourth paragraph",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 39.658,
+        "prompt_per_token_ms": 2.643866666666667,
+        "prompt_per_second": 378.2338998436633,
+        "predicted_n": 96,
+        "predicted_ms": 1164.876,
+        "predicted_per_token_ms": 12.261852631578947,
+        "predicted_per_second": 81.55374477626803,
+        "draft_n": 21,
+        "draft_n_accepted": 5
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "workload": "repetition",
+      "seconds": 1.5144197999979951,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "verification_steps": 0.0
+      },
+      "acceptance_fraction": null,
+      "token_ids_sha256": "5a809249cb96714663c66fb4b0acd0d2c323fefa28e85de843bd639f525aff58",
+      "content": " red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue red green blue",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 223.642,
+        "prompt_per_token_ms": 2.761012345679012,
+        "prompt_per_second": 362.185993686338,
+        "predicted_n": 96,
+        "predicted_ms": 1288.613,
+        "predicted_per_token_ms": 13.564347368421053,
+        "predicted_per_second": 73.72267701784787
+      },
+      "stop_type": "limit",
+      "truncated": false
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "workload": "ordinary",
+      "seconds": 1.2366471999994246,
+      "tokens_predicted": 96,
+      "counters": {
+        "drafted": 0.0,
+        "accepted": 0.0,
+        "verification_steps": 0.0
+      },
+      "acceptance_fraction": null,
+      "token_ids_sha256": "c46795e0fdfe4aceb9ebfeeb507117d48fcf8af9cdfece27f1c90f9cd7d1bc78",
+      "content": "Answer:\nA computer manages a queue of requests by processing them in a specific order, typically in a queue system. The queue is a list of requests waiting to be processed, and the computer processes them in the order they are received. The queue is used to manage the flow of requests and ensure that the system can handle incoming requests efficiently.\nThe answer is in the first paragraph. The second paragraph is about the queue system and the third is about the queue processing. The fourth paragraph",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 43.999,
+        "prompt_per_token_ms": 2.933266666666667,
+        "prompt_per_second": 340.9168390190686,
+        "predicted_n": 96,
+        "predicted_ms": 1185.813,
+        "predicted_per_token_ms": 12.48224210526316,
+        "predicted_per_second": 80.11381221153756
+      },
+      "stop_type": "limit",
+      "truncated": false
+    }
+  ],
+  "launches": [
+    {
+      "run": 0,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models\\models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50948",
+        "-ngl",
+        "0",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "--metrics",
+        "--spec-type",
+        "none"
+      ]
+    },
+    {
+      "run": 1,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models\\models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50964",
+        "-ngl",
+        "0",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "--metrics",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "ngram-simple",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models\\models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50977",
+        "-ngl",
+        "0",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "--metrics",
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8"
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "none",
+      "command": [
+        "D:\\LemonMesh\\cache\\bin\\llamacpp\\cpu\\llama-server.exe",
+        "-m",
+        "D:\\LemonMesh\\models\\models--unsloth--Qwen3-0.6B-GGUF\\snapshots\\50968a4468ef4233ed78cd7c3de230dd1d61a56b\\Qwen3-0.6B-Q4_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50989",
+        "-ngl",
+        "0",
+        "-t",
+        "6",
+        "-tb",
+        "6",
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "--metrics",
+        "--spec-type",
+        "none"
+      ]
+    }
+  ],
+  "method": {
+    "modes": [
+      "none",
+      "ngram-simple",
+      "ngram-simple",
+      "none"
+    ],
+    "threads": 6,
+    "context": 1024,
+    "max_output_tokens": 96,
+    "temperature": 0,
+    "seed": 123,
+    "cache_prompt": false,
+    "ngram_lookup": 3,
+    "ngram_draft": 8,
+    "warmup": "one 8-token completion per engine process, excluded",
+    "limitations": "Two samples per workload/mode. Local CPU only, no remote draft model. No synthetic acceptance. Engine load excluded; OS file cache not cleared. Existing Lemonade stays running but must be idle."
+  },
+  "summary": {
+    "repetition": {
+      "seconds_medians": {
+        "none": 1.6777689999980794,
+        "ngram-simple": 1.39492065000195
+      },
+      "observed_speed_ratio": 1.2027702077503362,
+      "all_generated_token_sequences_identical": true
+    },
+    "ordinary": {
+      "seconds_medians": {
+        "none": 1.2338675999999396,
+        "ngram-simple": 1.2909712999990006
+      },
+      "observed_speed_ratio": 0.9557668710380275,
+      "all_generated_token_sequences_identical": true
+    }
+  },
+  "completed": true
+}

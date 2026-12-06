@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.log
+config.local.toml
+
+# Machine-local Lemonade runtime, models and cache (hundreds of MB; never commit)
+LemonMesh Ekstra/
+models/
+cache/
+*.gguf
+*.exe
+*.dll
+
+# Raw experiment output stays local; the small JSON reports cited in README/docs are published as evidence.
+artifacts/*
+!artifacts/*.json
+
+# Per-machine node configs (create with: python -m lemonmesh init)
+*.local.toml
+
+# Files queued for manual deletion
+_to_delete/

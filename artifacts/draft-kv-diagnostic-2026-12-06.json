@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "model_sha256": "26d035ea15c4a2853e8d20ffc56a76f6164e17dbb6c9e532c5766700c404519d",
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "scope": "single resident draft; controlled target decisions, no end-to-end speed claim",
+  "cases": []
+}

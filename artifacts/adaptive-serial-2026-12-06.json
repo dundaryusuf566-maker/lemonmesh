@@ -1,0 +1,12 @@
+{
+  "completed": false,
+  "scope": "independent quantization, same parameter count, loopback only",
+  "tokenizer_metadata_sha256": "81f45c2c698879f9960cf8a8156cbc79dcc21dae65558d16b0378aeb596676e7",
+  "draft_sync": "reset after eviction",
+  "serial_models": true,
+  "speed_benchmark": false,
+  "block_policy": "adaptive",
+  "initial_block_size": 4,
+  "cases": [],
+  "model_loads": 0
+}

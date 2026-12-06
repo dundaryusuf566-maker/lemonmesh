@@ -1,0 +1,501 @@
+{
+  "completed": true,
+  "scope": "independent quantization, same parameter count, loopback only",
+  "tokenizer_metadata_sha256": "81f45c2c698879f9960cf8a8156cbc79dcc21dae65558d16b0378aeb596676e7",
+  "draft_sync": "incremental",
+  "serial_models": false,
+  "speed_benchmark": false,
+  "cases": [
+    {
+      "tokens": [
+        1667,
+        264,
+        7177,
+        315,
+        279,
+        1852,
+        1379,
+        438,
+        279,
+        1372,
+        315,
+        7388,
+        13,
+        8886,
+        1681,
+        702
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            1667,
+            264,
+            7177,
+            1849
+          ],
+          "emitted_tokens": [
+            1667,
+            264,
+            7177,
+            315
+          ],
+          "accepted": 3,
+          "sync_decoded_tokens": 8,
+          "full_reset_tokens": 8,
+          "draft_seconds": 0.15495280000322964,
+          "verify_http_seconds": 0.04736920000141254
+        },
+        {
+          "draft_tokens": [
+            7388,
+            13,
+            576,
+            7177
+          ],
+          "emitted_tokens": [
+            279
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 12,
+          "draft_seconds": 0.06347760000062408,
+          "verify_http_seconds": 0.046861499999067746
+        },
+        {
+          "draft_tokens": [
+            1852,
+            943,
+            13,
+            576
+          ],
+          "emitted_tokens": [
+            1852,
+            1379
+          ],
+          "accepted": 1,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 13,
+          "draft_seconds": 0.06558570000197506,
+          "verify_http_seconds": 0.042986000000382774
+        },
+        {
+          "draft_tokens": [
+            438,
+            279,
+            7177,
+            315
+          ],
+          "emitted_tokens": [
+            438,
+            279,
+            1372
+          ],
+          "accepted": 2,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 15,
+          "draft_seconds": 0.0624214000054053,
+          "verify_http_seconds": 0.044507799997518305
+        },
+        {
+          "draft_tokens": [
+            315,
+            7388,
+            13,
+            576
+          ],
+          "emitted_tokens": [
+            315,
+            7388,
+            13,
+            8886
+          ],
+          "accepted": 3,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 18,
+          "draft_seconds": 0.0599858999994467,
+          "verify_http_seconds": 0.04672019999998156
+        },
+        {
+          "draft_tokens": [
+            882,
+            279
+          ],
+          "emitted_tokens": [
+            1681
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 22,
+          "draft_seconds": 0.03661880000436213,
+          "verify_http_seconds": 0.03731069999776082
+        },
+        {
+          "draft_tokens": [
+            374
+          ],
+          "emitted_tokens": [
+            702
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 23,
+          "draft_seconds": 0.023485199999413453,
+          "verify_http_seconds": 0.031345499999588355
+        }
+      ],
+      "proposed_tokens": 23,
+      "accepted_tokens": 9,
+      "prompt": "A computer handles a queue of requests by",
+      "reference_tokens": [
+        1667,
+        264,
+        7177,
+        315,
+        279,
+        1852,
+        1379,
+        438,
+        279,
+        1372,
+        315,
+        7388,
+        13,
+        8886,
+        1681,
+        702
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.2988294000024325,
+      "speculative_seconds": 0.8035470999966492,
+      "observed_ratio": 0.37188784578237993
+    },
+    {
+      "tokens": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        510,
+        260,
+        470,
+        220,
+        15,
+        198,
+        257,
+        4409,
+        308,
+        621,
+        220
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            421,
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            421,
+            308,
+            621,
+            220,
+            15
+          ],
+          "accepted": 4,
+          "sync_decoded_tokens": 5,
+          "full_reset_tokens": 5,
+          "draft_seconds": 0.08704259999649366,
+          "verify_http_seconds": 0.060567400003492367
+        },
+        {
+          "draft_tokens": [
+            476,
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            510
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 10,
+          "draft_seconds": 0.08100619999459013,
+          "verify_http_seconds": 0.04148430000350345
+        },
+        {
+          "draft_tokens": [
+            260,
+            470,
+            220,
+            15
+          ],
+          "emitted_tokens": [
+            260,
+            470,
+            220,
+            15,
+            198
+          ],
+          "accepted": 4,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 11,
+          "draft_seconds": 0.07950179999897955,
+          "verify_http_seconds": 0.05346120000467636
+        },
+        {
+          "draft_tokens": [
+            257,
+            421,
+            308,
+            621
+          ],
+          "emitted_tokens": [
+            257,
+            4409
+          ],
+          "accepted": 1,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 16,
+          "draft_seconds": 0.06832859999849461,
+          "verify_http_seconds": 0.04745130000083009
+        },
+        {
+          "draft_tokens": [
+            308,
+            621,
+            220
+          ],
+          "emitted_tokens": [
+            308,
+            621,
+            220
+          ],
+          "accepted": 3,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 18,
+          "draft_seconds": 0.05336589999933494,
+          "verify_http_seconds": 0.026433600003656466
+        }
+      ],
+      "proposed_tokens": 19,
+      "accepted_tokens": 12,
+      "prompt": "def fibonacci(n):\n    ",
+      "reference_tokens": [
+        421,
+        308,
+        621,
+        220,
+        15,
+        510,
+        260,
+        470,
+        220,
+        15,
+        198,
+        257,
+        4409,
+        308,
+        621,
+        220
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.26874600000155624,
+      "speculative_seconds": 0.6334467999986373,
+      "observed_ratio": 0.4242597799880501
+    },
+    {
+      "tokens": [
+        129514,
+        4172,
+        64,
+        11,
+        128504,
+        43786,
+        258,
+        46555,
+        74,
+        306,
+        1536,
+        482,
+        128569,
+        11,
+        128504,
+        43786
+      ],
+      "blocks": [
+        {
+          "draft_tokens": [
+            11,
+            362,
+            7222,
+            125494
+          ],
+          "emitted_tokens": [
+            129514
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 6,
+          "full_reset_tokens": 6,
+          "draft_seconds": 0.08271669999521691,
+          "verify_http_seconds": 0.042102899999008514
+        },
+        {
+          "draft_tokens": [
+            91604,
+            5208,
+            129514,
+            91604
+          ],
+          "emitted_tokens": [
+            4172
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 7,
+          "draft_seconds": 0.06086460000369698,
+          "verify_http_seconds": 0.04543930000363616
+        },
+        {
+          "draft_tokens": [
+            64,
+            11,
+            220,
+            17
+          ],
+          "emitted_tokens": [
+            64,
+            11,
+            128504
+          ],
+          "accepted": 2,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 8,
+          "draft_seconds": 0.06885599999804981,
+          "verify_http_seconds": 0.042307800002163276
+        },
+        {
+          "draft_tokens": [
+            43786,
+            258,
+            46555,
+            74
+          ],
+          "emitted_tokens": [
+            43786,
+            258,
+            46555,
+            74,
+            306
+          ],
+          "accepted": 4,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 11,
+          "draft_seconds": 0.06432050000148593,
+          "verify_http_seconds": 0.048698699996748473
+        },
+        {
+          "draft_tokens": [
+            6591,
+            11,
+            128504,
+            43786
+          ],
+          "emitted_tokens": [
+            1536
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 16,
+          "draft_seconds": 0.07592580000346061,
+          "verify_http_seconds": 0.047057700001460034
+        },
+        {
+          "draft_tokens": [
+            6591,
+            129514,
+            4172,
+            64
+          ],
+          "emitted_tokens": [
+            482
+          ],
+          "accepted": 0,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 17,
+          "draft_seconds": 0.07946290000109002,
+          "verify_http_seconds": 0.058937499998137355
+        },
+        {
+          "draft_tokens": [
+            128569,
+            128569,
+            11,
+            128504
+          ],
+          "emitted_tokens": [
+            128569,
+            11
+          ],
+          "accepted": 1,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 18,
+          "draft_seconds": 0.10017850000440376,
+          "verify_http_seconds": 0.06016079999972135
+        },
+        {
+          "draft_tokens": [
+            128504,
+            43786
+          ],
+          "emitted_tokens": [
+            128504,
+            43786
+          ],
+          "accepted": 2,
+          "sync_decoded_tokens": 1,
+          "full_reset_tokens": 20,
+          "draft_seconds": 0.057047900001634844,
+          "verify_http_seconds": 0.02243599999928847
+        }
+      ],
+      "proposed_tokens": 30,
+      "accepted_tokens": 9,
+      "prompt": "Türkiye'nin başkenti",
+      "reference_tokens": [
+        129514,
+        4172,
+        64,
+        11,
+        128504,
+        43786,
+        258,
+        46555,
+        74,
+        306,
+        1536,
+        482,
+        128569,
+        11,
+        128504,
+        43786
+      ],
+      "matches_reference": true,
+      "baseline_seconds": 0.27374959999724524,
+      "speculative_seconds": 0.9928737999944133,
+      "observed_ratio": 0.27571439592704083
+    }
+  ],
+  "target_sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+  "draft_sha256": "26d035ea15c4a2853e8d20ffc56a76f6164e17dbb6c9e532c5766700c404519d",
+  "engine_version": "version: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "metrics": {
+    "sessions_created": 3,
+    "verifications": 20,
+    "replay_hits": 0,
+    "conflicts": 0,
+    "native_failures": 0
+  }
+}

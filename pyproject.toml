@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lemonmesh"
+version = "0.3.0"
+description = "A lightweight, capacity-aware gateway for Lemonade inference servers"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+lemonmesh = "lemonmesh.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["lemonmesh*"]
+
+[tool.setuptools.package-data]
+lemonmesh = ["static/*"]
