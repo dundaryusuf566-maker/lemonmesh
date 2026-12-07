@@ -540,8 +540,9 @@ def make_server(nodes, host="127.0.0.1", port=8080, *, queue_capacity=8,
         def do_GET(self):
             if not self.same_origin():
                 return
-            if self.path in _STATIC:
-                name, kind = _STATIC[self.path]
+            static_path = self.path.split("?", 1)[0]  # /mesh?refresh=0.5 is the same page
+            if static_path in _STATIC:
+                name, kind = _STATIC[static_path]
                 return self.send_static(static_asset(name), kind)
             if not self.authorized():
                 return

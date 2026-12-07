@@ -10,6 +10,9 @@ Pure Python standard library: no dependencies, and no model download to try it.
 ![deps](https://img.shields.io/badge/dependencies-0-lightgrey)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+**Demo videos:** [live demo, an unedited screen recording](https://youtu.be/HD3UpE1qp2c) and
+[a 50-second walkthrough with captions](https://youtu.be/JuzxEFiQiZQ). Both show the same kind of run: real Lemonade on the laptop below.
+
 > Built for the AMD Lemonade Developer Challenge. Validated with real models on an **AMD Ryzen 7 6800H**
 > laptop. Lemonade 2026.50.5 nodes ran on its CPU, on its **integrated AMD Radeon 680M** and on an NVIDIA
 > RTX 3070 Ti, pinned per node through Vulkan. An earlier round used a Ryzen 5 5600H.

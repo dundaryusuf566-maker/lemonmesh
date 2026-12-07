@@ -2,6 +2,9 @@
 
 > English: [README.md](README.md) (jüri için ana belge). Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
 
+**Demo videoları:** [canlı demo, kesintisiz ekran kaydı](https://youtu.be/HD3UpE1qp2c) ve
+[altyazılı 50 saniyelik anlatım](https://youtu.be/JuzxEFiQiZQ). İkisi de dizüstünde gerçek Lemonade ile çekildi.
+
 ## Kurulum
 
 ```powershell

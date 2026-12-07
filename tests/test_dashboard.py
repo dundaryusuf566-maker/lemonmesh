@@ -49,6 +49,7 @@ class DashboardAndBrowserSafetyTests(unittest.TestCase):
             self.assertIn("script-src 'self'", headers["Content-Security-Policy"])
             self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
             self.assertTrue(body)
+        self.assertEqual(self.fetch("/mesh?refresh=0.5")[0], 200)  # query string: same static page
         self.assertEqual(self.fetch("/mesh/status")[0], 401)
         status, _, body = self.fetch("/mesh/status", headers={"Authorization": "Bearer secret"})
         self.assertEqual(status, 200)

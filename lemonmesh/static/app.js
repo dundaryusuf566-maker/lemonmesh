@@ -2,7 +2,9 @@
 // Read-only status view. All values are rendered with textContent, never parsed as HTML.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const REFRESH_MS = 2000;
+  // ?refresh=<seconds> (0.5..10) for presentations and screen recordings; default 2 s.
+  const requested = parseFloat(new URLSearchParams(location.search).get("refresh"));
+  const REFRESH_MS = Number.isFinite(requested) ? Math.min(10, Math.max(0.5, requested)) * 1000 : 2000;
   let key = "";
   try { key = sessionStorage.getItem("lemonmesh-key") || ""; } catch (e) { /* storage may be blocked */ }
   let paused = false, lastOk = 0, timer = null;
